@@ -211,6 +211,25 @@ header>div:first-child>.sub{display:none}#floorLabel{flex:1;white-space:nowrap;o
 @media(orientation:portrait){.world-track{height:265px;width:max(1740px,480%)}.roster{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-copy{align-self:flex-start;margin-top:13vh;text-align:center;padding:0 4%}#introHero{right:0;left:0;margin-inline:auto;bottom:23%;width:min(66vw,42vh)}.region-label{padding:5px 8px}}
 @media(orientation:landscape) and (max-height:420px){.world-track{height:205px}.roster-card img{height:37px}.intro-copy{padding-left:10%}}
 @media(prefers-reduced-motion:reduce){.map-node.current,#introArt,#introHero,.intro-copy,.intro-hint{animation:none!important}}
+/* Reward hotfix: keep all three cards in the layout, including after a skip.
+   The outer overlay scrolls if the display is too short for the card contents. */
+#rewardOverlay .modal{overflow:visible}
+#upgradeChoices{width:100%;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#upgradeChoices .reward-card{min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere}
+@media(orientation:landscape) and (max-height:420px){
+ #rewardOverlay .modal{padding:10px 12px}
+ #upgradeChoices{margin-top:7px;gap:6px}
+ #upgradeChoices .reward-card{min-height:115px;padding:8px}
+ #upgradeChoices .reward-icon{font-size:22px}
+ #upgradeChoices .reward-card b{font-size:14px}
+ #upgradeChoices .reward-card span:not(.reward-icon){font-size:11px;line-height:1.35}
+}
+@media(orientation:portrait){
+ #upgradeChoices{grid-template-columns:1fr;gap:7px;margin-top:8px}
+ #upgradeChoices .reward-card:not(.reel-spinning){display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:9px;row-gap:2px;min-height:0;padding:8px 10px}
+ #upgradeChoices .reward-card:not(.reel-spinning) .reward-icon{grid-column:1;grid-row:1/4;align-self:center;justify-self:center}
+ #upgradeChoices .reward-card:not(.reel-spinning) em,#upgradeChoices .reward-card:not(.reel-spinning) b,#upgradeChoices .reward-card:not(.reel-spinning) span:not(.reward-icon){grid-column:2}
+}
 </style></head><body><main>
 <header><div><h1>⚔️ 던전 생존자</h1><div class="sub">실시간 액션 로그라이크 · 직업을 선택하고 보스를 공략하자</div></div><div class="sub" id="floorLabel">직업 선택 대기</div><div class="hud-actions"><button class="hud-button" id="pauseBtn" aria-label="일시정지">Ⅱ</button><button class="hud-button" id="settingsBtn" aria-label="설정">⚙</button></div></header>
 <section class="stats"><div class="stat"><small>❤️ 체력</small><strong id="hpText">—</strong><div class="bar"><div class="fill" id="hpFill"></div></div></div><div class="stat"><small>⚔ 남은 적</small><strong id="remainingText">—</strong><div class="bar"><div class="fill" id="remainingFill"></div></div></div><div class="stat"><small>⚔️ 공격력 / 공격 간격</small><strong id="attackText">—</strong></div><div class="stat"><small>✦ 직업 / 빌드</small><strong id="levelText">—</strong></div></section>
@@ -505,7 +524,7 @@ function showHome(message=''){sound.music(false);clearInput();state='home';pause
 function updateRoster(){let box=$('roster');box.innerHTML='';for(const k of Object.keys(classes)){let c=classes[k],v=meta.profiles[k],b=document.createElement('div');b.className='roster-card'+(unlocked(k)?'':' locked');b.innerHTML='<img src="'+SPRITE_URLS[k]+'" alt=""><div><b>'+c.name+'</b><small>'+(unlocked(k)?'Lv. '+v.level+' · '+(v.level===MAX_CLASS_LEVEL?'최대 레벨':v.xp+' / '+masteryNeed(v.level)):unlockRules[k][0])+'</small></div>';box.appendChild(b)}}
 function selectStage(s){if(s<1||s>Math.min(MAX_STAGE,meta.cleared+1))return;selectedStage=s;state='class';hideOverlays();$('classOverlay').classList.add('show');$('classTitle').textContent='스테이지 '+s+' · '+zoneName(s);$('classSub').textContent='직업을 선택하세요. 이전 스테이지 빌드는 이어지지 않습니다.'+(currentSave()?' 새 도전을 시작하면 기존 진행 중 스테이지는 교체됩니다.':'');let box=$('classChoices');box.innerHTML='';for(const [k,c] of Object.entries(classes)){let open=unlocked(k),v=meta.profiles[k],b=document.createElement('button');b.className='choice class-option'+(open?'':' locked');b.disabled=!open;let passiveText=c.passives.map(([lv,name,desc])=>'<div class="passive-line '+(v.level>=lv?'on':'off')+'"><strong>Lv.'+lv+' '+name+'</strong> '+(v.level>=lv?desc:'잠김 · '+desc)+'</div>').join('');b.innerHTML='<img class="portrait" src="'+SPRITE_URLS[k]+'" alt=""><div class="class-copy"><b>'+c.name+' <small>Lv. '+v.level+'</small></b><span>'+c.tag+' · '+c.desc+'</span><em>'+(open?(v.level===MAX_CLASS_LEVEL?'숙련도 최대':'숙련도 '+v.xp+' / '+masteryNeed(v.level)):'🔒 '+unlockRules[k][0])+'</em>'+passiveText+'</div>';b.onclick=()=>start(k);box.appendChild(b)}}
 function start(k){if(!unlocked(k)||state!=='class')return;chosen=k;stage=selectedStage;round=1;classLevel=meta.profiles[k].level;build={};totalKills=0;offerIds=[];sound.unlock();sound.music(true);uiConfirm();initPlayer();beginRound()}
-function resumeRun(){let a=currentSave();if(!a){showHome('저장된 도전을 찾을 수 없어요.');return}chosen=a.chosen;stage=a.stage;round=a.round;classLevel=clamp(Math.floor(Number(a.classLevel)||meta.profiles[chosen].level),1,meta.profiles[chosen].level);build=migrateBuild(a.build);totalKills=Math.max(0,Math.floor(Number(a.totalKills)||0));sound.unlock();sound.music(true);initPlayer(a.hp);if(a.phase==='reward'){clearCombat();dungeonBackground=createDungeon();roundTotal=0;offerIds=(a.offers||[]).filter(id=>eligible(id)&&rank(id)<traits[id].max).slice(0,3);if(offerIds.length!==3)offerIds=makeOffers();showReward(true)}else beginRound()}
+function resumeRun(){let a=currentSave();if(!a){showHome('저장된 도전을 찾을 수 없어요.');return}chosen=a.chosen;stage=a.stage;round=a.round;classLevel=clamp(Math.floor(Number(a.classLevel)||meta.profiles[chosen].level),1,meta.profiles[chosen].level);build=migrateBuild(a.build);totalKills=Math.max(0,Math.floor(Number(a.totalKills)||0));sound.unlock();sound.music(true);initPlayer(a.hp);if(a.phase==='reward'){clearCombat();dungeonBackground=createDungeon();roundTotal=0;offerIds=Array.isArray(a.offers)?a.offers.slice():[];showReward(true)}else beginRound()}
 function roundSpec(s,r){let scale=1+.023*(s-1),small=r===10?1.04:1+.014*(r-1);return{normalCount:r===10?2+Math.floor((s-1)/10):5+Math.floor((s-1)/4),boss:r===10,hpScale:scale*small,damageScale:1+.027*(s-1)+.009*(r-1),speedScale:1+.009*(s-1)}}
 function beginRound(){hideOverlays();clearCombat();dungeonBackground=createDungeon();state='playing';paused=false;setPauseIndicator();clearInput();p.x=W/2;p.y=H/2;p.v=newVisual();p.shield=p.shieldRatio*p.maxHp;p.reflectCd=0;p.vampCd=0;let spec=roundSpec(stage,round);roundTotal=spec.normalCount+(spec.boss?1:0);let angle=rand(0,Math.PI*2);for(let i=0;i<roundTotal;i++){let a=angle+i*2*Math.PI/roundTotal;let kind=spec.boss&&i===0?'boss':enemyKind(stage,i);spawn(kind,a,spec)}if(spec.boss){sound.sfx('boss',.2);msg('보스 라운드 · '+bossName(stage)+'과 호위 몬스터를 모두 처치하세요!')}else msg(stage+'스테이지 · '+round+'라운드 시작! 적 '+roundTotal+'마리');runSave('playing');updateUI();last=performance.now()}
 function updateUI(){if(!p)return;$('hpText').textContent=Math.ceil(p.hp)+' / '+p.maxHp+(p.shield>1?' +'+Math.ceil(p.shield):'');$('hpFill').style.width=100*p.hp/p.maxHp+'%';$('remainingText').textContent=Math.max(0,roundTotal-roundKills)+' / '+roundTotal;$('remainingFill').style.width=(roundTotal?roundKills/roundTotal*100:100)+'%';$('attackText').textContent=Math.round(p.damage)+' / '+p.rate.toFixed(2)+'초';$('levelText').textContent='Lv.'+classLevel+' · '+Object.values(build).reduce((a,b)=>a+b,0)+'개 강화';$('floorLabel').textContent=classes[chosen].name+' · ST '+stage+' · ROUND '+round+'/10';$('buildBtn').textContent='빌드 '+Object.values(build).reduce((a,b)=>a+b,0)}
@@ -515,9 +534,31 @@ let rewardRoll=null;
 const tapPulses=[];
 let lastTapAt=-1e9;
 const reducedMotion=()=>typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Preserve every valid preselected reward and fill only missing/invalid slots.
+function normalizeOffers(ids){
+ const result=[],av=offerPool(),valid=new Set(av.map(t=>t.id));
+ for(const id of Array.isArray(ids)?ids:[])if(valid.has(id)&&!result.includes(id)&&result.length<3)result.push(id);
+ while(result.length<3){const next=weightedPick(av.filter(t=>!result.includes(t.id)));if(!next)break;result.push(next.id)}
+ return result
+}
 function rewardStatus(text){$('rewardSub').textContent=text}
 function rewardInstructions(){return '다음 라운드에 적용할 능력 1개를 선택하세요. ('+Object.values(build).reduce((a,b)=>a+b,0)+'개 획득)'}
 function rewardCardHTML(t){return '<span class="reward-icon">'+t.icon+'</span><em>'+(t.kind==='special'?'특수 능력':'능력치')+' · '+(rank(t.id)+1)+' / '+t.max+'</em><b>'+t.name+'</b><span>'+t.desc+'</span>'}
+function newRewardCard(id,spinning=false){
+ const t=traits[id],card=document.createElement('button');
+ card.type='button';card.className='choice reward-card '+t.kind;card.dataset.rewardId=id;card.onclick=()=>chooseReward(id);card.disabled=spinning;
+ if(!spinning){card.innerHTML=rewardCardHTML(t);card.setAttribute('aria-label',t.name+' '+t.desc)}
+ return card
+}
+function renderFinalRewards(){
+ const g=$('upgradeChoices'),previous=offerIds;
+ offerIds=normalizeOffers(previous);
+ if(previous.length!==offerIds.length||previous.some((id,i)=>id!==offerIds[i]))runSave('reward');
+ // Build all final cards before removing the spinning presentation. A skip never
+ // reuses a partially landed/animated card or depends on its animation state.
+ const finalCards=offerIds.map(id=>newRewardCard(id));
+ g.innerHTML='';for(const card of finalCards)g.appendChild(card)
+}
 function previewReel(slot){
  const pool=slot.pool;let t=pool[(slot.cursor++)%pool.length];slot.card.innerHTML='<div class="reel-window"><div class="reel-item"><span class="reward-icon">'+t.icon+'</span><b>'+t.name+'</b><span class="reel-label">능력 추첨 중…</span></div></div>';
 }
@@ -526,8 +567,13 @@ function landReel(slot,animate=true){
 }
 function cancelRewardRoll(){rewardRoll=null;$('rewardSkip').hidden=true;$('rewardSkip').disabled=true;$('rewardBuild').disabled=false}
 function finishRewardRoll(skip=false){
- const roll=rewardRoll;if(!roll||state!=='reward')return;for(const slot of roll.slots)landReel(slot,!reducedMotion());const current=roll.slots;rewardRoll=null;
- for(const slot of current)slot.card.disabled=false;$('rewardSkip').hidden=true;$('rewardSkip').disabled=true;$('rewardBuild').disabled=false;rewardStatus(rewardInstructions());sound.sfx('reel-done',.15);
+ const roll=rewardRoll;if(!roll||state!=='reward')return;
+ // Cancel the animation first so a repeated tap or next frame cannot overwrite
+ // the revealed cards. On skip, render all three directly from the saved IDs.
+ rewardRoll=null;
+ const g=$('upgradeChoices'),healthy=roll.slots.length===3&&g.children.length===3&&roll.slots.every((slot,i)=>slot.id===offerIds[i]&&g.children[i]===slot.card);
+ if(skip||!healthy){renderFinalRewards()}else{for(const slot of roll.slots){landReel(slot,!reducedMotion());slot.card.disabled=false}}
+ $('rewardSkip').hidden=true;$('rewardSkip').disabled=true;$('rewardBuild').disabled=false;rewardStatus(rewardInstructions());sound.sfx('reel-done',.15);
 }
 function updateRewardRoll(now){
  const roll=rewardRoll;if(!roll)return;
@@ -542,14 +588,13 @@ function updateRewardRoll(now){
 }
 function showReward(restored=false){
  state='reward';paused=true;setPauseIndicator();clearInput();hideOverlays();
- if(!restored){offerIds=makeOffers();runSave('reward')}
+ offerIds=normalizeOffers(restored?offerIds:makeOffers());runSave('reward')
  sound.sfx('level',.3);$('rewardTitle').textContent='라운드 '+round+' 클리어!';
  const g=$('upgradeChoices');g.innerHTML='';const animate=!restored&&prefs.rouletteOn&&!reducedMotion();
  const pool=offerPool(),now=performance.now(),slots=[];
  for(const [i,id] of offerIds.entries()){
-   const t=traits[id],card=document.createElement('button');card.className='choice reward-card '+t.kind;card.type='button';card.onclick=()=>chooseReward(id);card.disabled=animate;
+   const t=traits[id],card=newRewardCard(id,animate);
    if(animate){card.className='choice reward-card reel-spinning';card.setAttribute('aria-label','능력 추첨 중');const candidates=pool.length?pool:[t];const slot={card,id,pool:candidates,cursor:Math.floor(Math.random()*candidates.length),duration:940+i*390,next:now+70+i*17,done:false};slots.push(slot);previewReel(slot)}
-   else{card.innerHTML=rewardCardHTML(t);card.setAttribute('aria-label',t.name+' '+t.desc)}
    g.appendChild(card);
  }
  $('rewardOverlay').classList.add('show');$('rewardSkip').hidden=!animate;$('rewardSkip').disabled=!animate;$('rewardBuild').disabled=animate;
