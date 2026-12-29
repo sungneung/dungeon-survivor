@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "version": 15,
+  "version": 16,
   "files": [
     {
       "path": "index.html",
-      "size": 160697,
-      "sha256": "760386ec61e880e74f11299b2837facb783dc00ce81cd1896c61d981c27ef4cd"
+      "size": 190605,
+      "sha256": "58430d01dba785ad5ab35cb8255f0eb3a98c7a4c2f353a26c3a019c0c60971d3"
     },
     {
       "path": "assets/bgm.mp3",
@@ -38,9 +38,24 @@
       "sha256": "8a57511e4731f004216715d8d396a6d23c56c67f175579ece82d883b5418825f"
     },
     {
+      "path": "assets/items.webp",
+      "size": 219608,
+      "sha256": "bbdc6d5107bf0c4c571086117595fe83318a744a027e31dd82e5fa56a8ad43e1"
+    },
+    {
       "path": "assets/map.webp",
       "size": 568878,
       "sha256": "6404d1ab8adfc0331c36a8ed6b2cd3528b18ff19655b1142ea65fcee91632f13"
+    },
+    {
+      "path": "assets/music-boss.mp3",
+      "size": 461470,
+      "sha256": "385750eebc4bd913c1ceb372f17ac6e99e163f38a9a48c6ecb802a31557c8e64"
+    },
+    {
+      "path": "assets/music-map.mp3",
+      "size": 461470,
+      "sha256": "5ead6f3af0350e8dfbf3747494559e6e0f081a9d2d524768362d7cc78d22abca"
     },
     {
       "path": "assets/terrain-0.webp",
@@ -86,6 +101,11 @@
       "path": "assets/terrain-8.webp",
       "size": 120772,
       "sha256": "002b310dff3d8930246a8744d7bc27c38dacb1df7f55af32e5a30210162a1b90"
+    },
+    {
+      "path": "assets/title-keyart.webp",
+      "size": 224358,
+      "sha256": "ed108110aa97ae790accdf4f2a3d134b907f318f0eaf23cb179fe39266c13b53"
     }
   ]
 }
