@@ -1,0 +1,91 @@
+{
+  "schema": 2,
+  "version": 15,
+  "files": [
+    {
+      "path": "index.html",
+      "size": 160697,
+      "sha256": "760386ec61e880e74f11299b2837facb783dc00ce81cd1896c61d981c27ef4cd"
+    },
+    {
+      "path": "assets/bgm.mp3",
+      "size": 110108,
+      "sha256": "a78818b56716c9b516e21560f4ab6f5dd551d621cb01d8f0783695d4887b3d29"
+    },
+    {
+      "path": "assets/boss.webp",
+      "size": 735802,
+      "sha256": "208cb20fdd5f832eb9a3cb9bce2b3229706b607967b53f65f509d9c8f3411f82"
+    },
+    {
+      "path": "assets/enemies.webp",
+      "size": 636988,
+      "sha256": "579d58606578d2bf36b410d3586d396954391a57cc64bc4efe1efdd67c945b31"
+    },
+    {
+      "path": "assets/heroes.webp",
+      "size": 660504,
+      "sha256": "b70f76db379287652997c9d2289734f41c95c05258c32501dd890fdc2872544f"
+    },
+    {
+      "path": "assets/intro-hero.webp",
+      "size": 25672,
+      "sha256": "29ed28996c5f95a27d9da8c031e630633e7f4e223aad2598a9810d4e4401b2ae"
+    },
+    {
+      "path": "assets/intro-map.webp",
+      "size": 624762,
+      "sha256": "8a57511e4731f004216715d8d396a6d23c56c67f175579ece82d883b5418825f"
+    },
+    {
+      "path": "assets/map.webp",
+      "size": 568878,
+      "sha256": "6404d1ab8adfc0331c36a8ed6b2cd3528b18ff19655b1142ea65fcee91632f13"
+    },
+    {
+      "path": "assets/terrain-0.webp",
+      "size": 156038,
+      "sha256": "28c632f6d7e6dea5b4a20be3bcbf129d9c7aeea2dfbe3c4e67b8dc3b281f159f"
+    },
+    {
+      "path": "assets/terrain-1.webp",
+      "size": 154402,
+      "sha256": "64373d9eee8ff14f17a8b1d3f2c93aa56192d2cb78400860b3252fcae673380a"
+    },
+    {
+      "path": "assets/terrain-2.webp",
+      "size": 145850,
+      "sha256": "338c4d96663f4b4db91034cba47132b44fda7d91ae2502442e8d47b53100fbd8"
+    },
+    {
+      "path": "assets/terrain-3.webp",
+      "size": 149154,
+      "sha256": "aeee08b2a34f52b39adb667f4ef1a1a015c083c5fb95b2b9de0daedfad7db83c"
+    },
+    {
+      "path": "assets/terrain-4.webp",
+      "size": 135802,
+      "sha256": "0234b9743533dd467f48c20d628c8c6ef7864a1493f33ad564679f40d8218406"
+    },
+    {
+      "path": "assets/terrain-5.webp",
+      "size": 150584,
+      "sha256": "f3b50a62e5bd5ad6d150de8833be85b237aade5d2207b891071a51d008564ede"
+    },
+    {
+      "path": "assets/terrain-6.webp",
+      "size": 126972,
+      "sha256": "7c79a5f64b9283190f6b62ee0ef49015b5308f2458bc78f1258215dd997001f5"
+    },
+    {
+      "path": "assets/terrain-7.webp",
+      "size": 103318,
+      "sha256": "1dfb820679ff2dbfafe7712acd03855cde021c2d5d404426e04426eba24d6f36"
+    },
+    {
+      "path": "assets/terrain-8.webp",
+      "size": 120772,
+      "sha256": "002b310dff3d8930246a8744d7bc27c38dacb1df7f55af32e5a30210162a1b90"
+    }
+  ]
+}

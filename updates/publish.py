@@ -1,19 +1,39 @@
 #!/usr/bin/env python3
-"""Run from any directory: python3 updates/publish.py [version]."""
-import base64, hashlib, json, re, sys
+"""Build the per-resource manifest for the Android 2.0+ game updater."""
+import hashlib
+import json
 from pathlib import Path
-root = Path(__file__).resolve().parents[1]
-html = (root / "game/index.html").read_bytes()
-release = root / "updates/game.json"
-old = json.loads(release.read_text(encoding="utf-8"))["version"] if release.exists() else 0
-version = int(sys.argv[1]) if len(sys.argv) > 1 else old + 1
-if not old < version <= 2147483647: raise SystemExit("Version must increase")
-if not 100 <= len(html) <= 3 * 1024 * 1024 or not re.search(br'<html\b',html,re.I) or b'</html>' not in html:
-    raise SystemExit("Invalid or oversized HTML")
-data = {"schema": 1, "version": version, "sha256": hashlib.sha256(html).hexdigest(),
-        "html": base64.b64encode(html).decode("ascii")}
-payload = json.dumps(data, indent=2) + "\n"
-# GitHub Contents API returns base64 only for files up to 1 MB. Keep release within this limit.
-if len(payload.encode()) > 1_000_000: raise SystemExit("Release exceeds GitHub Contents API size limit")
-release.write_text(payload, encoding="utf-8")
-print("Prepared content release", version, data["sha256"])
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+GAME = ROOT / "game"
+DEST = ROOT / "updates" / "manifest.json"
+VERSION = int(sys.argv[1])
+if VERSION < 15:
+    raise SystemExit("Schema 2 content starts at version 15")
+files = [GAME / "index.html", *sorted((GAME / "assets").iterdir())]
+entries = []
+for file in files:
+    path = file.relative_to(GAME).as_posix()
+    if not file.is_file() or not (path == "index.html" or re.fullmatch(r"assets/[A-Za-z0-9][A-Za-z0-9_-]*\.(webp|png|jpg|jpeg|mp3|ogg|wav|woff2)", path)):
+        raise SystemExit(f"Invalid resource: {path}")
+    data = file.read_bytes()
+    limit = (3 if path == "index.html" else 24) * 1024 * 1024
+    if not 0 < len(data) <= limit:
+        raise SystemExit(f"Resource size limit exceeded: {path}")
+    if path == "index.html" and (b"<html" not in data.lower() or b"</html>" not in data.lower()):
+        raise SystemExit("Invalid HTML")
+    entries.append(dict(path=path, size=len(data), sha256=hashlib.sha256(data).hexdigest()))
+total = sum(x["size"] for x in entries)
+if not 0 < len(entries) <= 160 or total > 128*1024*1024:
+    raise SystemExit("Package limit exceeded")
+payload = (json.dumps(dict(schema=2, version=VERSION, files=entries), ensure_ascii=False, indent=2) + "\n").encode()
+if len(payload)>256*1024: raise SystemExit("Manifest too large")
+if DEST.exists():
+    previous = json.loads(DEST.read_bytes())
+    if VERSION < previous["version"] or (VERSION == previous["version"] and previous != json.loads(payload)):
+        raise SystemExit("Increase the content version before modifying resources")
+DEST.write_bytes(payload)
+(GAME / "manifest.json").write_bytes(payload)
+print(f"v{VERSION}: {len(entries)} files, {total:,} bytes; manifest {len(payload):,} bytes")
