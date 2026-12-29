@@ -1,0 +1,52 @@
+name: Build Android APK
+
+on:
+  push:
+    paths:
+      - 'dungeon_survivor_android_project*.zip'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Unzip project
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -name 'dungeon_survivor_android_project*.zip' -print -quit)
+          test -n "$ZIP_FILE"
+          unzip -q "$ZIP_FILE" -d .
+
+      - name: Build APK
+        working-directory: dungeon_survivor_android
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: dungeon-survivor-apk
+          path: dungeon_survivor_android/app/build/outputs/apk/debug/app-debug.apk
