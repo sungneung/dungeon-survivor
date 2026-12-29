@@ -1,17 +1,108 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>던전 생존자 - 직업 선택</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>던전 생존자 - 직업 선택</title>
 <style>
-:root{color-scheme:dark;--gold:#f2c96d;--line:#40516b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#25334a,#101522 65%);color:#f4f1e9;font-family:system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:12px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}h1{font-size:clamp(21px,4vw,30px);margin:0;color:var(--gold)}.sub,.hint{color:#b9c5d8;font-size:12px;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.stat,.panel{background:#1b2638ee;border:1px solid var(--line);border-radius:13px;padding:10px}.stat small{display:block;color:#aebbd0;font-size:11px}.stat strong{font-size:16px}.bar{height:8px;background:#0c1320;border-radius:20px;overflow:hidden;margin-top:6px}.fill{height:100%;transition:width .15s}#hpFill{background:#e46c78}#xpFill{background:#c19afa}.gamewrap{position:relative;border:1px solid #536782;border-radius:16px;overflow:hidden;background:#121b2b}canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;touch-action:none}.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#080d18d9;padding:14px;overflow:auto}.overlay.show{display:flex}.modal{width:min(680px,100%);background:#202e44;border:1px solid #657d9e;border-radius:16px;padding:18px;box-shadow:0 18px 50px #0009}.modal h2{margin:0 0 8px;color:var(--gold)}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.classgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.choice{min-height:112px;text-align:left;background:linear-gradient(145deg,#354e70,#25364e);border:1px solid #7088a8;border-radius:10px;padding:11px;color:white;cursor:pointer}.choice b{display:block;color:#ffe09a;margin-bottom:7px}.choice span{font-size:12px;line-height:1.45;color:#dce6f3;font-weight:400}.choice em{display:block;font-size:11px;color:#9fe1ca;margin-top:7px;font-style:normal}.btn{font:inherit;cursor:pointer;border:1px solid #7088a8;background:#334864;color:white;border-radius:10px;padding:10px 13px;font-weight:700}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}#log{min-height:38px;font-size:13px}.touch{display:none;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,50px);gap:6px;touch-action:none}.touch button{padding:3px;min-height:48px;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}.touch button:nth-child(1){grid-column:2}.touch button:nth-child(2){grid-column:1;grid-row:2}.touch button:nth-child(3){grid-column:2;grid-row:2}.touch button:nth-child(4){grid-column:3;grid-row:2}@media(max-width:650px){html,body{min-height:100%;overscroll-behavior:none}body{padding-bottom:env(safe-area-inset-bottom)}main{padding:8px;gap:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.skillstat{grid-column:1/-1}.choices,.classgrid{grid-template-columns:1fr}.choice{min-height:0;padding:13px}.touch{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,54px)}.touch button{min-height:54px;font-size:22px}.modal{padding:13px;max-height:85dvh;overflow:auto}.gamewrap{border-radius:10px}canvas{width:100%;height:auto;touch-action:none}.controls{justify-content:center}.controls .hint{width:100%}#skillBtn,#pauseBtn{flex:1;min-height:48px;font-size:15px}.btn{min-height:44px}header{align-items:flex-start}}
+:root{color-scheme:dark;--gold:#f2c96d;--line:#40516b;--surface:#1b2638ee}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at top,#25334a,#101522 65%);color:#f4f1e9;font-family:system-ui,sans-serif}
+main{width:100%;max-width:1000px;margin:auto;padding:14px;display:grid;gap:12px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+h1{font-size:clamp(21px,4vw,30px);margin:0;color:var(--gold)}
+.sub,.hint{color:#b9c5d8;font-size:12px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-width:0}
+.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:10px;min-width:0}
+.stat small{display:block;color:#aebbd0;font-size:11px;line-height:1.4}
+.stat strong{font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.bar{height:8px;background:#0c1320;border-radius:20px;overflow:hidden;margin-top:6px}
+.fill{height:100%;transition:width .15s}#hpFill{background:#e46c78}#xpFill{background:#c19afa}
+.gamewrap{position:relative;border:1px solid #536782;border-radius:16px;overflow:hidden;background:#121b2b;min-width:0;min-height:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;touch-action:none}
+/* All dialogs use the entire viewport, not the small game canvas.
+   Auto margins center short dialogs, but never clip the top of tall ones. */
+.overlay{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#080d18ed;
+padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));align-items:flex-start;justify-content:center;touch-action:pan-y}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:680px;flex:0 0 auto;margin:auto 0;min-width:0;background:#202e44;border:1px solid #657d9e;border-radius:16px;padding:18px;box-shadow:0 18px 50px #0009;overflow-wrap:anywhere}
+.modal h2{margin:0 0 8px;color:var(--gold);font-size:clamp(20px,4vw,26px)}
+.modal .sub{line-height:1.5}
+.choices,.classgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.choice{min-width:0;min-height:100px;text-align:left;background:linear-gradient(145deg,#354e70,#25364e);border:1px solid #7088a8;border-radius:10px;padding:11px;color:white;cursor:pointer;font-family:inherit}
+.choice b{display:block;color:#ffe09a;margin-bottom:7px;font-size:15px}
+.choice span{display:block;font-size:12px;line-height:1.45;color:#dce6f3;font-weight:400}
+.choice em{display:block;font-size:11px;color:#9fe1ca;margin-top:7px;font-style:normal;line-height:1.35}
+.btn{font:inherit;cursor:pointer;border:1px solid #7088a8;background:#334864;color:white;border-radius:10px;padding:10px 13px;font-weight:700;min-height:44px;min-width:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;min-width:0}
+.control-buttons{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+#log{min-height:24px;font-size:13px;overflow-wrap:anywhere}
+.touch{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,50px);gap:5px;touch-action:none;user-select:none}
+.touch button{padding:0;min-height:0;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;background:#334864;color:#fff;border:1px solid #7088a8;border-radius:10px}
+.touch button:active,.btn:active,.choice:active{background:#506f94}
+.touch button:nth-child(1){grid-column:2}
+.touch button:nth-child(2){grid-column:1;grid-row:2}
+.touch button:nth-child(3){grid-column:2;grid-row:2}
+.touch button:nth-child(4){grid-column:3;grid-row:2}
+.battlelog{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.battlelog b{font-size:12px;color:#b9c5d8}
+.battlelog #log{flex:1;min-width:0}
+@media(max-width:650px) and (orientation:portrait){
+ main{padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:7px}
+ header{align-items:center;gap:4px}header .sub{font-size:11px}header>div:first-child>.sub{display:none}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .stat,.panel{padding:7px;border-radius:10px}.stat strong{font-size:14px}.bar{height:6px;margin-top:4px}
+ .skillstat{grid-column:1/-1}.gamewrap{border-radius:10px}
+ .classgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choices{grid-template-columns:1fr;gap:8px}
+ .choice{min-height:0;padding:10px}.modal{padding:13px}
+ .controls{justify-content:space-around;flex-wrap:nowrap;align-items:center;gap:7px}
+ .controls .hint{display:none}.touch{grid-template-columns:repeat(3,clamp(43px,13vw,56px));grid-template-rows:repeat(2,clamp(43px,12vw,52px))}
+ .control-buttons{grid-template-columns:1fr;flex:1;gap:5px}
+ .control-buttons .btn{padding:6px 4px;font-size:13px;min-height:40px}
+ #skillBtn{min-height:44px;color:#9ee0ff}
+ .battlelog{gap:5px;font-size:11px}.battlelog #log{font-size:11px;line-height:1.4;min-height:0}
+ .footerhint{display:none}
+}
+@media(max-width:340px) and (orientation:portrait){
+ .classgrid{grid-template-columns:1fr}
+ .touch{grid-template-columns:repeat(3,41px);grid-template-rows:repeat(2,43px)}
+}
+@media(orientation:landscape) and (max-height:650px){
+ main{height:100vh;height:100dvh;max-width:none;overflow:hidden;grid-template-columns:minmax(0,1fr) clamp(155px,24vw,230px);grid-template-rows:auto auto minmax(0,1fr) auto;gap:5px;
+ padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ header,.stats,.battlelog{grid-column:1/-1}
+ header{flex-wrap:nowrap;gap:6px}h1{font-size:19px}header>div:first-child>.sub{display:none}#floorLabel{font-size:11px;text-align:right}
+ .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .stat{padding:4px 6px;border-radius:8px}
+ .stat small{font-size:10px;white-space:normal}.stat strong{font-size:13px}.bar{height:5px;margin-top:3px}
+ .skillstat{grid-column:auto}
+ .gamewrap{grid-column:1;grid-row:3;display:flex;align-items:center;justify-content:center;border-radius:8px;min-height:0}
+ canvas{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+ .controls{grid-column:2;grid-row:3;display:flex;flex-direction:column;justify-content:center;align-items:center;flex-wrap:nowrap;gap:5px;padding:5px;min-height:0;overflow:auto}
+ .controls .hint{display:none}
+ .touch{flex:0 0 auto;grid-template-columns:repeat(3,clamp(39px,6.2vh,51px));grid-template-rows:repeat(2,clamp(38px,9.2vh,49px));gap:4px}
+ .control-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:0 0 auto}
+ .control-buttons .btn{font-size:11px;padding:5px 3px;min-height:35px}
+ #skillBtn{grid-column:1/-1;min-height:43px;color:#9ee0ff;font-size:13px}
+ .battlelog{grid-row:4;flex-wrap:nowrap;padding:4px 7px;gap:7px;border-radius:8px}.battlelog b{white-space:nowrap;font-size:11px}.battlelog #log{font-size:11px;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .footerhint{display:none}
+ .modal{max-width:730px;padding:12px}
+ .classgrid,.choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+ .choice{min-height:0;padding:8px}.choice b{font-size:13px;margin-bottom:4px}.choice span{font-size:11px;line-height:1.35}.choice em{font-size:10px;margin-top:5px}
+}
+@media(orientation:landscape) and (max-height:340px){
+ .battlelog{display:none}main{grid-template-rows:auto auto minmax(0,1fr)}
+ .controls{justify-content:flex-start}.touch{grid-template-rows:repeat(2,36px)}
+}
 </style></head><body><main>
 <header><div><h1>⚔️ 던전 생존자</h1><div class="sub">실시간 액션 로그라이크 · 직업을 선택하고 보스를 공략하자</div></div><div class="sub" id="floorLabel">직업 선택 대기</div></header>
 <section class="stats"><div class="stat"><small>❤️ 체력</small><strong id="hpText">—</strong><div class="bar"><div class="fill" id="hpFill"></div></div></div><div class="stat"><small>✨ 경험치</small><strong id="xpText">—</strong><div class="bar"><div class="fill" id="xpFill"></div></div></div><div class="stat"><small>⚔️ 공격력 / 공격 간격</small><strong id="attackText">—</strong></div><div class="stat"><small>🏆 레벨 / 처치</small><strong id="levelText">—</strong></div><div class="stat skillstat"><small>🔷 직업 스킬 쿨타임</small><strong id="skillText">직업 선택 대기</strong><div class="bar"><div class="fill" id="skillFill" style="background:#70c9e8;width:100%"></div></div></div></section>
 <div class="gamewrap"><canvas id="game" width="960" height="600"></canvas>
+</div>
+<section class="panel controls"><div class="hint"><b>조작</b><br>이동: WASD / 방향키 · 자동 공격: 사거리 내 가장 가까운 적<br>직업 스킬: Q 키 · 모바일은 아래 스킬 버튼</div><div class="touch"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div><div class="control-buttons"><button class="btn" id="skillBtn">Q 스킬</button><button class="btn" id="pauseBtn">Ⅱ 일시정지</button><button class="btn" id="restart2">직업 다시 선택</button></div></section>
+<section class="panel battlelog"><b>📜 전투 기록</b><div id="log">직업을 선택해 모험을 시작해!</div></section><div class="hint footerhint">일반 몬스터 처치 경험치 +3 · 보스 처치 경험치 +18 · 경험치 구슬 +2. 3층마다 보스가 등장해.</div>
+</main>
 <div class="overlay show" id="classOverlay"><div class="modal"><h2>🛡️ 직업 선택</h2><div class="sub">직업마다 기본 능력치, 고유 스킬(Q), 전용 레벨업 선택지가 달라.</div><div class="classgrid" id="classChoices"></div></div></div>
 <div class="overlay" id="levelOverlay"><div class="modal"><h2>✨ 레벨 업!</h2><div>전투가 멈췄어. 능력 하나를 선택해.</div><div class="choices" id="upgradeChoices"></div></div></div>
 <div class="overlay" id="bossOverlay"><div class="modal"><h2>👑 보스 처치!</h2><p id="bossMessage"></p><button class="btn" id="nextFloor">다음 층으로</button></div></div>
-<div class="overlay" id="gameOver"><div class="modal"><h2>💀 모험 종료</h2><p id="finalStats"></p><button class="btn" id="restart">다시 도전</button></div></div></div>
-<section class="panel controls"><div class="hint"><b>조작</b><br>이동: WASD / 방향키 · 자동 공격: 사거리 내 가장 가까운 적<br>직업 스킬: Q 키 · 모바일은 아래 스킬 버튼</div><div class="touch"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div><button class="btn" id="skillBtn">Q 스킬</button><button class="btn" id="pauseBtn">Ⅱ 일시정지</button><button class="btn" id="restart2">직업 다시 선택</button></section>
-<section class="panel"><b>📜 전투 기록</b><div id="log">직업을 선택해 모험을 시작해!</div></section><div class="hint">일반 몬스터 처치 경험치 +3 · 보스 처치 경험치 +18 · 경험치 구슬 +2. 3층마다 보스가 등장해.</div>
-</main><script>
+<div class="overlay" id="gameOver"><div class="modal"><h2>💀 모험 종료</h2><p id="finalStats"></p><button class="btn" id="restart">다시 도전</button></div></div>
+<script>
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=960,H=600,$=id=>document.getElementById(id);let p,enemies,orbs,fx,keys={},touch={x:0,y:0},last=0,elapsed=0,spawnTimer=0,shotTimer=0,skillTimer=0,level,xp,xpNeed,kills,floor,wave,state,paused,chosen,logText;
 const rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -35,6 +126,6 @@ function showUpgrade(){state='level';paused=true;let c=classes[chosen];let gener
 function useSkill(){if(state!=='playing'||paused)return;if(p.skillLeft>0){msg('스킬 재사용 대기 중 · '+p.skillLeft.toFixed(1)+'초 남음');return}let c=classes[chosen];if(chosen==='warrior'&&c.bonus){let bonus=c.bonus;c.skillFn();enemies.slice().forEach(e=>{if(dist(p,e)<155){e.hp-=bonus;damageCheck(e)}})}else if(chosen==='mage'&&c.bonus){let bonus=c.bonus;c.skillFn();enemies.slice().forEach(e=>{e.hp-=bonus;damageCheck(e)})}else if(chosen==='priest'&&c.healBonus){let before=p.hp;c.skillFn();p.hp=Math.min(p.maxHp,p.hp+c.healBonus)}else c.skillFn();p.skillLeft=p.cd;updateUI()}
 function update(dt){if(state!=='playing'||paused)return;elapsed+=dt;wave=1+Math.floor(elapsed/28);p.skillLeft=Math.max(0,p.skillLeft-dt);let dx=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+touch.x,dy=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0)+touch.y,l=Math.hypot(dx,dy);if(l){p.x+=dx/l*p.speed*dt;p.y+=dy/l*p.speed*dt}p.x=Math.max(p.r,Math.min(W-p.r,p.x));p.y=Math.max(p.r,Math.min(H-p.r,p.y));spawnTimer-=dt;if(floor%3===0&&!enemies.some(e=>e.boss)&&!window.bossQueued){window.bossQueued=true;spawn(true)}if(spawnTimer<=0&&enemies.filter(e=>!e.boss).length<Math.min(14,3+wave)){spawn();spawnTimer=Math.max(.9,2.1-wave*.045)}shotTimer-=dt;if(shotTimer<=0){let t=nearest();if(t&&dist(p,t)<=p.range){shotTimer=p.rate;let a=Math.atan2(t.y-p.y,t.x-p.x),crit=Math.random()<(p.crit||0),dmg=p.damage*(crit?2:1);fx.push({x:p.x,y:p.y,vx:Math.cos(a)*490,vy:Math.sin(a)*490,life:.55,max:.55,bullet:true,damage:dmg,crit,color:chosen==='mage'?'#c5a8ff':chosen==='archer'?'#a6f0b6':'#ffe18a'})}}for(let i=fx.length-1;i>=0;i--){let f=fx[i];f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.bullet){let hit=enemies.find(e=>Math.hypot(e.x-f.x,e.y-f.y)<e.r+6);if(hit){hit.hp-=f.damage;hit.flash=.1;burst(f.x,f.y,f.color,3);f.life=0;damageCheck(hit)}}if(f.life<=0)fx.splice(i,1)}for(const e of enemies){e.flash=Math.max(0,e.flash-dt);e.slow=Math.max(0,e.slow-dt);let a=Math.atan2(p.y-e.y,p.x-e.x),d=dist(p,e);if(d>p.r+e.r+2){let sp=e.speed*(e.slow>0?.55:1);e.x+=Math.cos(a)*sp*dt;e.y+=Math.sin(a)*sp*dt}else p.hp-=Math.max(0,e.damage*(1-(p.armor||0)))*dt*1.15}for(let i=orbs.length-1;i>=0;i--){let o=orbs[i],d=dist(p,o);if(d<150){o.x+=(p.x-o.x)*Math.min(1,dt*3);o.y+=(p.y-o.y)*Math.min(1,dt*3)}if(d<p.r+o.r+4){orbs.splice(i,1);gain(2,o.x,o.y)}}if(Math.random()<dt*.018&&orbs.length<8)orbs.push({x:rand(35,W-35),y:rand(35,H-35),r:6});for(let i=fx.length-1;i>=0;i--){let f=fx[i];if(!f.bullet){f.x+=f.vx*dt;f.y+=f.vy*dt}}if(p.hp<=0){p.hp=0;state='over';paused=true;$('finalStats').textContent='직업 '+classes[chosen].name+' · 도달 층 '+floor+' · 레벨 '+level+' · 처치 '+kills;$('gameOver').classList.add('show')}updateUI()}
 function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#121d2e';ctx.fillRect(0,0,W,H);for(let y=0;y<H;y+=48)for(let x=0;x<W;x+=48){ctx.fillStyle=((x/48+y/48)%2===0)?'#172438':'#19273b';ctx.fillRect(x,y,46,46)}ctx.strokeStyle='#30435d';ctx.lineWidth=2;ctx.strokeRect(12,12,W-24,H-24);if(!p){ctx.fillStyle='#dce6f3';ctx.font='bold 24px system-ui';ctx.textAlign='center';ctx.fillText('직업을 선택해 모험을 시작하세요',W/2,H/2);return}orbs.forEach(o=>{ctx.save();ctx.shadowBlur=15;ctx.shadowColor='#b99aff';ctx.fillStyle='#c7a5ff';ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();ctx.restore()});enemies.forEach(e=>{ctx.save();ctx.translate(e.x,e.y);ctx.shadowBlur=e.boss?22:9;ctx.shadowColor=e.boss?'#ff4d70':'#d45d72';ctx.fillStyle=e.flash>0?'#fff':e.boss?'#9d3154':'#a84b60';ctx.beginPath();ctx.arc(0,0,e.r,0,7);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ffe1dc';ctx.beginPath();ctx.arc(-e.r*.3,-e.r*.1,3,0,7);ctx.arc(e.r*.3,-e.r*.1,3,0,7);ctx.fill();ctx.fillStyle='#251523';ctx.fillRect(-e.r,-e.r-11,e.r*2,5);ctx.fillStyle=e.boss?'#ffcf6b':'#e47a82';ctx.fillRect(-e.r,-e.r-11,e.r*2*Math.max(0,e.hp/e.max),5);if(e.boss){ctx.fillStyle='#ffd7e1';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('BOSS',0,-e.r-19)}ctx.restore()});ctx.beginPath();ctx.arc(p.x,p.y,p.range,0,7);ctx.strokeStyle='#8ed0c018';ctx.lineWidth=2;ctx.stroke();ctx.save();ctx.translate(p.x,p.y);ctx.shadowBlur=17;ctx.shadowColor=classes[chosen].color;ctx.fillStyle=classes[chosen].color;ctx.beginPath();ctx.arc(0,0,p.r,0,7);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#243044';ctx.beginPath();ctx.arc(-5,-3,3,0,7);ctx.arc(5,-3,3,0,7);ctx.fill();ctx.restore();fx.forEach(f=>{ctx.globalAlpha=Math.max(0,f.life/f.max);ctx.fillStyle=f.color||'#fff';ctx.beginPath();ctx.arc(f.x,f.y,f.bullet?5:3,0,7);ctx.fill();ctx.globalAlpha=1});if(paused&&state==='playing'){ctx.fillStyle='#ffffff99';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('일시정지',W/2,H/2)}}
-function loop(now){let dt=Math.min(.033,(now-last)/1000||0);last=now;update(dt);draw();requestAnimationFrame(loop)}window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key.length===1?e.key.toLowerCase():e.key]=true;if(e.key.toLowerCase()==='q')useSkill()});window.addEventListener('keyup',e=>keys[e.key.length===1?e.key.toLowerCase():e.key]=false);document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing'){paused=true;$('pauseBtn').textContent='▶ 계속하기'}});window.addEventListener('blur',()=>{if(state==='playing'){paused=true;$('pauseBtn').textContent='▶ 계속하기'}});$('skillBtn').onclick=useSkill;$('pauseBtn').onclick=()=>{if(state!=='playing')return;paused=!paused;$('pauseBtn').textContent=paused?'▶ 계속하기':'Ⅱ 일시정지';last=performance.now()};$('restart').onclick=resetToClass;$('restart2').onclick=resetToClass;$('nextFloor').onclick=()=>{floor++;elapsed=0;wave=1;enemies=[];orbs=[];window.bossQueued=false;p.hp=Math.min(p.maxHp,p.hp+30);$('bossOverlay').classList.remove('show');state='playing';paused=false;for(let i=0;i<4+floor;i++)spawn();msg(floor+'층에 진입했어. 체력 30 회복!');updateUI();last=performance.now()};document.querySelectorAll('[data-dir]').forEach(b=>{let set=v=>{let d=b.dataset.dir;touch.x=d==='left'?-v:d==='right'?v:touch.x;touch.y=d==='up'?-v:d==='down'?v:touch.y};b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(1)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{touch.x=0;touch.y=0}))});let drag=null;canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')drag={x:e.clientX,y:e.clientY}});canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y,l=Math.hypot(dx,dy);if(l>12){touch.x=Math.max(-1,Math.min(1,dx/45));touch.y=Math.max(-1,Math.min(1,dy/45))}});canvas.addEventListener('pointerup',()=>{drag=null;touch.x=0;touch.y=0});resetToClass();requestAnimationFrame(loop);
+function loop(now){let dt=Math.min(.033,(now-last)/1000||0);last=now;update(dt);draw();requestAnimationFrame(loop)}window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key.length===1?e.key.toLowerCase():e.key]=true;if(e.key.toLowerCase()==='q')useSkill()});window.addEventListener('keyup',e=>keys[e.key.length===1?e.key.toLowerCase():e.key]=false);document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing'){paused=true;$('pauseBtn').textContent='▶ 계속하기'}});window.addEventListener('blur',()=>{if(state==='playing'){paused=true;$('pauseBtn').textContent='▶ 계속하기'}});$('skillBtn').onclick=useSkill;$('pauseBtn').onclick=()=>{if(state!=='playing')return;paused=!paused;$('pauseBtn').textContent=paused?'▶ 계속하기':'Ⅱ 일시정지';last=performance.now()};$('restart').onclick=resetToClass;$('restart2').onclick=resetToClass;$('nextFloor').onclick=()=>{floor++;elapsed=0;wave=1;enemies=[];orbs=[];window.bossQueued=false;p.hp=Math.min(p.maxHp,p.hp+30);$('bossOverlay').classList.remove('show');state='playing';paused=false;for(let i=0;i<4+floor;i++)spawn();msg(floor+'층에 진입했어. 체력 30 회복!');updateUI();last=performance.now()};document.querySelectorAll('[data-dir]').forEach(b=>{let set=v=>{let d=b.dataset.dir;touch.x=d==='left'?-v:d==='right'?v:touch.x;touch.y=d==='up'?-v:d==='down'?v:touch.y};b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(1)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{touch.x=0;touch.y=0}))});let drag=null;canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)}});canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y,l=Math.hypot(dx,dy);if(l>12){touch.x=Math.max(-1,Math.min(1,dx/45));touch.y=Math.max(-1,Math.min(1,dy/45))}});const clearInput=()=>{drag=null;touch.x=0;touch.y=0;keys={}};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,clearInput));window.addEventListener('resize',clearInput);window.addEventListener('blur',clearInput);resetToClass();requestAnimationFrame(loop);
 })();
 </script></body></html>
