@@ -80,7 +80,8 @@ jobs:
                   raise ValueError("Invalid signing bundle")
               root = pathlib.Path(os.environ["SIGN_DIR"])
               (root / "signing.p12").write_bytes(store)
-              (root / "password").write_text(password + "\n", encoding="utf-8")
+              (root / "store-password").write_text(password + "\n", encoding="utf-8")
+              (root / "key-password").write_text(password + "\n", encoding="utf-8")
           except Exception:
               raise SystemExit("Invalid ANDROID_SIGNING_BUNDLE; check the private repository secret.")
           PY
@@ -93,8 +94,8 @@ jobs:
           mkdir -p dist
           "$SDK_BIN/zipalign" -P 16 -f 4 "$INPUT" "$SIGN_DIR/aligned.apk"
           "$SDK_BIN/apksigner" sign --ks "$SIGN_DIR/signing.p12" --ks-type PKCS12 \
-            --ks-key-alias dungeon-survivor --ks-pass "file:$SIGN_DIR/password" \
-            --key-pass "file:$SIGN_DIR/password" --out "$OUTPUT" "$SIGN_DIR/aligned.apk"
+            --ks-key-alias dungeon-survivor --ks-pass "file:$SIGN_DIR/store-password" \
+            --key-pass "file:$SIGN_DIR/key-password" --out "$OUTPUT" "$SIGN_DIR/aligned.apk"
 
           "$SDK_BIN/zipalign" -c -P 16 4 "$OUTPUT"
           "$SDK_BIN/apksigner" verify --verbose --print-certs "$OUTPUT" | tee "$SIGN_DIR/verification.txt"
