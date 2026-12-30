@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "version": 16,
+  "version": 17,
   "files": [
     {
       "path": "index.html",
-      "size": 190605,
-      "sha256": "58430d01dba785ad5ab35cb8255f0eb3a98c7a4c2f353a26c3a019c0c60971d3"
+      "size": 228442,
+      "sha256": "873fd91ed80c64bf003efc52ae7b5f3353caed52e78993f73ce8d0763ec9b9b2"
     },
     {
       "path": "assets/bgm.mp3",
