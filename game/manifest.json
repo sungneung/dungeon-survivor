@@ -1,11 +1,16 @@
 {
   "schema": 2,
-  "version": 17,
+  "version": 18,
   "files": [
     {
       "path": "index.html",
-      "size": 228442,
-      "sha256": "873fd91ed80c64bf003efc52ae7b5f3353caed52e78993f73ce8d0763ec9b9b2"
+      "size": 244944,
+      "sha256": "39096b795c0f7c38abf4d6492ed23fed3b0945a844ee4d9e75e0e7757cc31421"
+    },
+    {
+      "path": "assets/ability-icons.webp",
+      "size": 280904,
+      "sha256": "39f2c3dd210d447f91e667dcccba96653c4c77121aa89fea970b0c7edd9b1cd7"
     },
     {
       "path": "assets/bgm.mp3",
@@ -21,6 +26,11 @@
       "path": "assets/enemies.webp",
       "size": 636988,
       "sha256": "579d58606578d2bf36b410d3586d396954391a57cc64bc4efe1efdd67c945b31"
+    },
+    {
+      "path": "assets/environment-props.webp",
+      "size": 493622,
+      "sha256": "c072a22e59e7275f3e08fa947f6f32c0f899869cf9e7f382de065044eca7b047"
     },
     {
       "path": "assets/heroes.webp",

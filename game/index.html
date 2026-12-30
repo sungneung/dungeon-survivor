@@ -581,9 +581,111 @@ header h1{font-size:15px;letter-spacing:-.05em;color:#fff1ce}
 @media(orientation:portrait){#buildStats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(orientation:landscape) and (max-height:360px){.stats>.stat:nth-child(3){display:block}.stats>.stat small{font-size:9px}.stats>.stat strong{font-size:10px}}
 
+/* Modern fantasy interface: one material palette, readable hierarchy, restrained depth. */
+:root{--panel-top:#243a45;--panel-bottom:#0d1e29;--metal:#b39b70;--cream:#f5ead3;--ink:#111f2a;--muted:#b6c7cc;--accent:#e3be83}
+html{font-synthesis:none}
+body{font-family:system-ui,"Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.overlay:not(#homeOverlay):not(#classOverlay):not(#introOverlay){background:radial-gradient(ellipse at 50% -12%,#2d4d54a6,transparent 54%),#07121bd9}
+.modal,#gearOverlay .modal,#recipeOverlay .modal,#rewardOverlay .modal{background:linear-gradient(155deg,#263b46f8 0%,#142a36fa 50%,#0e202cfb);border:1px solid #aa97716e;border-radius:15px;box-shadow:0 20px 54px #061016bb,0 4px 12px #03090e80,inset 0 1px #f1e5cc24}
+.modal h2{font-size:clamp(22px,3.2vw,31px);font-weight:820;letter-spacing:-.035em;color:#f5e8d0}
+.modal h3{color:#cfb27d;font-size:13px;letter-spacing:.015em}
+.modal .sub,.modal p{color:#c8d7d8}
+.modalhead{padding-bottom:9px;border-bottom:1px solid #d2bf9b20;margin-bottom:7px}
+.btn,.world-btn,.mini-settings,.hud-button{border-radius:9px;background:linear-gradient(165deg,#314852,#182e3b);border:1px solid #8bada353;box-shadow:inset 0 1px #f0f2e320,0 3px 0 #08172190;color:#f1e9d9;transition:transform .12s,filter .12s}
+.btn:active,.world-btn:active,.mini-settings:active,.hud-button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #02090f66;filter:brightness(1.04)}
+.world-btn.primary,#settingsDone,#restart{background:linear-gradient(170deg,#f3d6a0,#ddb67b 55%,#b88b53);border:1px solid #f5dca878;color:#30271b;box-shadow:0 3px 0 #65452b,inset 0 1px #ffecd6b9;font-weight:820}
+#homeOverlay .home-brand{background:linear-gradient(100deg,#10252cea,#18353cbf 78%,transparent);border-left:3px solid #debd83;border-radius:8px 0 0 8px;padding:9px 16px}
+.home-brand h2{letter-spacing:-.035em;font-weight:850}
+.home-actions .world-btn{border-radius:9px;background:linear-gradient(160deg,#314850ed,#102630f0);border-color:#d0b48b6b;color:#f5ead5}
+#homeNext{font-weight:850;border-radius:10px;box-shadow:0 4px 0 #694a30,0 9px 18px #10130c68,inset 0 1px #fff2c6b0}
+.map-node{border-radius:50%;border:1.5px solid #c7c9b380;box-shadow:0 5px 0 #0d232a88,0 5px 10px #0007,inset 0 1px #e7f5e648}
+.map-node.current{border:2px solid #f7ebcc;box-shadow:0 3px 0 #986737,0 0 0 4px #d4b78066,0 5px 14px #152021ad}
+.map-node.cleared{background:linear-gradient(160deg,#83b59d,#327464 55%,#244941)}
+.map-node.locked{box-shadow:0 3px 4px #06151b90;background:#243a41df}
+.map-navigation{border-radius:10px;background:#142c37e8;box-shadow:0 5px 13px #091a24a0}
+.region-label{border-radius:9px;border:1px solid #d9c8a355;background:linear-gradient(100deg,#0e2534dd,#18343bca);padding:7px 16px}
+.class-details{background:linear-gradient(155deg,#193440eb,#0b202ddb);border:1px solid #b4bba23b;border-radius:12px;padding:10px;box-shadow:0 8px 22px #07111a77}
+.character-stat{background:linear-gradient(150deg,#2a4450,#142c37);border:1px solid #9abcb340;border-radius:8px;box-shadow:inset 0 1px #cce2dd12}
+.character-stat small{color:#c2d0d1;font-size:10px}.character-stat strong{color:#f5ead8;font-weight:800}
+.character-tile{background:linear-gradient(155deg,#29444f,#172d38);border-radius:10px;box-shadow:0 3px 0 #091b25}
+.character-tile.selected{background:linear-gradient(155deg,#48605c,#203d43);border-color:#e5c78d;box-shadow:0 3px 0 #927047,inset 0 1px #f0dcb23b}
+.character-tile.locked{background:#172d36;border-color:#69858a70;box-shadow:none}
+.character-passives,.settings-section,#buildEvolution{background:linear-gradient(155deg,#152e3a,#102630);border-color:#829c9449;border-radius:9px}
+#buildStats,.build-item,#stageResult .result-panel,#stageResult .result-metric{background:linear-gradient(155deg,#203b46,#112735);border-color:#799c9a58;border-radius:9px;box-shadow:inset 0 1px #dcece212}
+.build-item{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:9px;align-items:center}
+.build-item .ability-art{grid-column:1;grid-row:1/3;width:34px;height:34px}
+.build-item b,.build-item span:not(.ability-art){grid-column:2}
+.recipe-card{background:linear-gradient(150deg,#2a414c,#122a37);border-radius:11px;border-color:#9ab1a153}
+.recipe-card-head small{color:#bfcfd2}
+.recipe-card.ready,.recipe-card.evolved{box-shadow:inset 0 1px var(--evo-color),0 3px 10px #06172177}
+#rewardOverlay .modal{border-top:1px solid #d4bb8b8a}
+#rewardTitle:before{content:none}
+#upgradeChoices .reward-card{border-radius:12px;position:relative;padding:13px;gap:7px;border:1px solid #779c9a85;background:linear-gradient(165deg,#314b53,#1d3541 48%,#142b36);box-shadow:0 4px 0 #091b24,0 9px 18px #07141b55,inset 0 1px #d1e7dd21}
+#upgradeChoices .reward-card.reward-kind-special{background:linear-gradient(155deg,#3a4057,#26354a 48%,#1b2c3a);border-color:#a7a0c280}
+#upgradeChoices .reward-card.reward-kind-evolution{background:linear-gradient(155deg,#554d3e,#2a3e47 54%,#1d2f37);border:1.5px solid #e8ca92;box-shadow:0 4px 0 #705d42,0 8px 18px #07141b90,inset 0 1px #f5dda75e}
+#rewardOverlay .reward-card b{font-size:clamp(15px,2.1vw,19px);font-weight:850;letter-spacing:-.025em;color:#fff0d7}
+#rewardOverlay .reward-card em{padding:3px 6px;font-size:10px;background:#071b2862;border-radius:5px;line-height:1.15;color:#bbdbd0}
+#rewardOverlay .reward-card.reward-kind-special em{color:#d6c7ec}
+#rewardOverlay .reward-card.reward-kind-evolution em{color:#f5da9e}
+#rewardOverlay .reward-card span:not(.reward-icon){font-size:clamp(11px,1.4vw,13px);color:#d3dfe2;line-height:1.45}
+#rewardOverlay .reward-icon.ability-art,.ability-art{display:block;width:57px;height:57px;flex:none;border:1px solid #b7aa8c8f;border-radius:11px;background-image:url(assets/ability-icons.webp);background-size:var(--atlas-size);background-position:var(--atlas-pos);background-repeat:no-repeat;background-color:#101f2a;box-shadow:0 3px 8px #050e18a0,inset 0 1px #efe4c62c;font-size:0;overflow:hidden}
+#rewardOverlay .reward-card.reward-kind-evolution .reward-icon.ability-art{border:2px solid #ebcf94}
+#rewardOverlay .reel-spinning{background:linear-gradient(155deg,#203d46,#132934);border-color:#8baeac63}
+#rewardOverlay .reel-spinning .reward-icon.ability-art{width:58px;height:58px}
+.recipe-icon.ability-art{width:48px;height:48px;border-color:var(--evo-color)}
+.recipe-reward-note{padding:5px 6px;background:#0a222d73;border-radius:5px;color:#d8c8a4!important}
+.recipe-reward-note.guide-ready{color:#a7dbbb!important}
+.gear-card,.summon-card{border-radius:11px;background:linear-gradient(145deg,#2b424b,#142933);box-shadow:0 4px 0 #071b25,0 6px 12px #0a19204d}
+.gear-card.owned.selected{border:2px solid #e4c68a!important;background:linear-gradient(145deg,#4a5148,#1b343d)}
+.gear-card.owned .gear-icon{border-radius:10px;box-shadow:0 4px 8px #07151b99}
+.gear-card.unowned{background:linear-gradient(145deg,#2a3840,#1a2b34)!important;box-shadow:none!important}
+.gear-card .ownership-tag{font-size:10px;border-radius:5px}
+#bossHud,.stats>.stat{background:linear-gradient(158deg,#213944e8,#0c2330f2);border:1px solid #aabeb768;box-shadow:0 3px 0 #06182178,0 3px 8px #07131b66;border-radius:9px}
+.stats>.stat small{letter-spacing:0;color:#c1d0d0}.stats>.stat strong{font-size:12px;letter-spacing:-.025em;color:#f8ead1}
+.stats>.stat .bar{height:5px;background:#091b25;box-shadow:inset 0 1px 3px #020a0d}
+#hpFill{background:linear-gradient(180deg,#efaaa1,#c34c54);box-shadow:none}
+#remainingFill{background:linear-gradient(180deg,#f0d19a,#bb965a)}
+#runXpFill{background:linear-gradient(180deg,#96dec8,#48a692)}
+#bossHpFill{background:linear-gradient(180deg,#f8a28a,#b74949)}
+#joystick{background:radial-gradient(circle,#c1d8d20c 0 55%,#a9cdcb28 56% 58%,#0a1a25c9 59% 70%);border:1.5px solid #b4d0c275;box-shadow:0 5px 14px #09161c80,inset 0 2px 7px #040d16a0}
+#joyKnob{background:radial-gradient(circle at 32% 25%,#d4e1d6,#688f88 58%,#264c4e);border:1.5px solid #d4e8db93;box-shadow:0 3px 7px #06141c9e}
+#dodgeBtn{background:radial-gradient(circle at 40% 22%,#3f625f,#17333d 70%);border:2px solid #96baa5b3;box-shadow:0 4px 0 #0b242d,0 5px 13px #0007;color:#eaf2e8}
+#dodgeBtn.ready{box-shadow:0 4px 0 #10323a,0 4px 14px #0d222cbd;border-color:#b6e5c6}
+#radar{border:1px solid #b1c4b38c;border-radius:9px;box-shadow:0 4px 10px #09182170}
+#roundBanner,#roundBanner.is-boss,#roundBanner.is-evolution{box-shadow:none;border-width:1px;background:linear-gradient(90deg,transparent,#132c3be8 15%,#18323fec 85%,transparent)}
+#comboHud b{font-size:clamp(21px,4vw,34px);font-style:normal;letter-spacing:-.045em}
+#roundBanner strong{font-weight:790;letter-spacing:-.045em}
+#gameOver .modal{max-width:480px;border-top:2px solid #b97b6b}
+#gameOver h2{color:#f2d4c5}
+#gameOver #restart{width:100%;margin-top:10px}
+#confirmOverlay{z-index:43}
+#confirmOverlay .modal{max-width:420px}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#confirmRestore{background:linear-gradient(165deg,#dbb87e,#b78752);color:#34291e;border-color:#dfc28f}
+@media(orientation:portrait){
+ #homeOverlay .home-brand{padding:6px 10px}.home-actions .world-btn{padding:7px 8px;font-size:11px;min-height:36px}
+ #upgradeChoices .reward-card:not(.reel-spinning){grid-template-columns:57px minmax(0,1fr);column-gap:11px;row-gap:4px;padding:10px 11px}
+ #rewardOverlay .reward-card:not(.reel-spinning) .reward-icon.ability-art{grid-row:1/5;width:55px;height:55px}
+ #upgradeChoices .reward-card:not(.reel-spinning) .recipe-reward-note{grid-column:2}
+ #rewardOverlay .modal{padding:12px}
+ #rewardOverlay .reward-card b{font-size:16px}
+ .class-details{padding:7px}
+}
+@media(orientation:landscape) and (max-height:420px){
+ .modal{border-radius:11px}
+ #upgradeChoices .reward-card{padding:9px;gap:5px;min-height:130px}
+ #rewardOverlay .reward-icon.ability-art,#rewardOverlay .reel-spinning .reward-icon.ability-art{width:48px;height:48px;border-radius:9px}
+ #rewardOverlay .reward-card b{font-size:15px}
+ #rewardOverlay .reward-card span:not(.reward-icon){font-size:11px;line-height:1.35}
+ .class-details{padding:7px;gap:3px}
+ .stats>.stat strong{font-size:11px}
+ .modalhead{padding-bottom:5px;margin-bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){.btn,.world-btn,.mini-settings,.hud-button{transition:none}}
+
 </style></head><body><main>
 <header><div><h1>던전 생존자</h1><div class="sub">실시간 액션 로그라이크 · 직업을 선택하고 보스를 공략하자</div></div><div class="round-hud"><div class="sub" id="floorLabel">직업 선택 대기</div><div id="roundPips" aria-hidden="true"></div><div id="waveHud"></div></div><div class="hud-actions"><button class="hud-button" id="pauseBtn" aria-label="일시정지">Ⅱ</button><button class="hud-button" id="settingsBtn" aria-label="설정">⚙</button></div></header>
-<section class="stats"><div class="stat"><small>❤️ 체력</small><strong id="hpText">—</strong><div class="bar"><div class="fill" id="hpFill"></div></div></div><div class="stat"><small>⚔ 남은 적</small><strong id="remainingText">—</strong><div class="bar"><div class="fill" id="remainingFill"></div></div></div><div class="stat"><small>⚔️ 기본 공격력 / 간격</small><strong id="attackText">—</strong></div><div class="stat"><small>✦ 전투 경험치</small><strong id="levelText">—</strong><div class="bar"><div class="fill" id="runXpFill"></div></div></div></section>
+<section class="stats"><div class="stat"><small>체력</small><strong id="hpText">—</strong><div class="bar"><div class="fill" id="hpFill"></div></div></div><div class="stat"><small>남은 적</small><strong id="remainingText">—</strong><div class="bar"><div class="fill" id="remainingFill"></div></div></div><div class="stat"><small>공격력 / 간격</small><strong id="attackText">—</strong></div><div class="stat"><small>전투 경험치</small><strong id="levelText">—</strong><div class="bar"><div class="fill" id="runXpFill"></div></div></div></section>
 <div class="gamewrap"><canvas id="game" width="960" height="600"></canvas></div>
 <div id="battleVignette" aria-hidden="true"></div><canvas id="radar" width="120" height="72" aria-label="미니맵"></canvas>
 <div id="bossHud"><div class="boss-hd"><strong id="bossHudName"></strong><span id="bossPhase"></span></div><div class="boss-hp"><div id="bossHpFill"></div></div><div id="bossTell"></div></div>
@@ -594,7 +696,7 @@ header h1{font-size:15px;letter-spacing:-.05em;color:#fff1ce}
 </main>
 <div class="overlay show" id="homeOverlay">
  <div class="map-scroll" id="stageGrid" aria-label="모험 지도"></div>
- <div class="home-hud"><div class="home-brand"><h2>던전 생존자</h2><div class="sub" id="homeProgress">클리어 0 / 30 스테이지</div><div id="worldProgress" aria-hidden="true"><div id="worldProgressFill"></div></div></div><div class="home-actions"><button class="world-btn" id="homeSummon">소환 ◆0</button><button class="world-btn" id="homeGear">장비</button><button class="world-btn" id="homeRoster">직업</button><button class="world-btn" id="homeRecipes">조합</button><button class="world-btn" id="homeSettings" aria-label="설정">⚙ 설정</button></div></div>
+ <div class="home-hud"><div class="home-brand"><h2>던전 생존자</h2><div class="sub" id="homeProgress">클리어 0 / 30 스테이지</div><div id="worldProgress" aria-hidden="true"><div id="worldProgressFill"></div></div></div><div class="home-actions"><button class="world-btn" id="homeSummon">소환 ◆0</button><button class="world-btn" id="homeGear">장비</button><button class="world-btn" id="homeRoster">직업</button><button class="world-btn" id="homeRecipes">조합</button><button class="world-btn" id="homeSettings" aria-label="설정">설정</button></div></div>
  <div class="home-result" id="homeResult" style="display:none" role="status"></div>
  <div class="home-bottom"><div class="map-navigation"><button id="mapPrev" aria-label="이전 지역">‹</button><div id="mapRegionText"></div><button id="mapNext" aria-label="다음 지역">›</button></div><div class="home-destinations"><button class="world-btn" id="continueRun" style="display:none">이어하기</button><button class="world-btn primary" id="homeNext">1스테이지 도전</button></div></div>
 </div>
@@ -622,18 +724,18 @@ header h1{font-size:15px;letter-spacing:-.05em;color:#fff1ce}
 <div class="overlay" id="buildOverlay"><div class="modal"><div class="modalhead"><h2 id="buildTitle">현재 빌드</h2><button class="mini-settings" id="buildDone">닫기</button></div><div id="buildStats"></div><div id="buildEvolution"></div><h3>직업 패시브</h3><div id="buildPassives"></div><h3>획득한 능력</h3><div id="buildList" class="build-list"></div></div></div>
 <div class="overlay" id="recipeOverlay" role="dialog" aria-modal="true" aria-labelledby="recipeTitle"><div class="modal">
 <div class="recipe-header"><h2 id="recipeTitle">진화 도감</h2><button class="mini-settings" id="recipeDone">닫기</button></div>
-<div id="recipeProgress"></div><p id="recipeIntro">서로 다른 재료 능력 2개를 모으면 다음 라운드 보상에서 진화 선택지가 등장합니다. 진화도 보상 1칸을 사용하며, 한 스테이지에서 최대 2개까지 선택할 수 있습니다.</p>
+<div id="recipeProgress"></div><p id="recipeIntro">서로 다른 재료 능력 2개를 모으면 전투 레벨업 선택지에 진화 능력이 등장합니다. 진화도 보상 1칸을 사용하며, 한 스테이지에서 최대 2개까지 선택할 수 있습니다.</p>
 <div id="recipeFilters" aria-label="공격 계열"></div><div id="recipeList"></div></div></div>
 <div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal">
-<div class="modalhead"><h2 id="settingsTitle">⚙ 게임 설정</h2></div>
+<div class="modalhead"><h2 id="settingsTitle">게임 설정</h2></div>
 <div class="settings-section"><h3>조작 · 가상 조이스틱</h3><div class="mode-picker"><label><input type="radio" name="joyMode" id="joyFixed" value="fixed">고정형 · 왼쪽 아래</label><label><input type="radio" name="joyMode" id="joyFloating" value="floating">이동형 · 터치 위치</label></div>
 <div class="setting-row"><span class="setting-title">크기</span><input class="range" id="joySize" aria-label="조이스틱 크기" type="range" min="84" max="148" step="4"><output id="joySizeValue"></output></div></div>
 <div class="settings-section"><h3>음향</h3><div class="setting-row"><span class="setting-title">배경음악</span><label class="toggle"><input id="musicOn" type="checkbox">켜기</label><input class="range" id="musicVolume" type="range" min="0" max="100" step="1" aria-label="배경음악 볼륨"><output id="musicVolumeValue"></output></div>
 <div class="setting-row"><span class="setting-title">효과음</span><label class="toggle"><input id="sfxOn" type="checkbox">켜기</label><input class="range" id="sfxVolume" type="range" min="0" max="100" step="1" aria-label="효과음 볼륨"><output id="sfxVolumeValue"></output></div>
 <button class="btn" id="testSound">효과음 들어보기</button><div class="setting-effects"><label class="toggle"><input id="tapEffectOn" type="checkbox">터치 이펙트</label><label class="toggle"><input id="rouletteOn" type="checkbox">선택지 룰렛 연출</label><label class="toggle"><input id="cinematicOn" type="checkbox">전투 연출·소환 애니메이션</label><label class="toggle"><input id="damageNumbersOn" type="checkbox">피해량 표시</label></div></div>
 <details id="backupSection" class="settings-section"><summary>저장 데이터 백업 / 복원</summary><p class="sub">새 APK를 설치하기 전에 백업 문자열을 복사해 메모장 등에 보관하세요. 새 앱에서 복원할 수 있습니다.</p><textarea id="backupText" rows="4" spellcheck="false" placeholder="백업 문자열을 만들거나 붙여넣으세요"></textarea><div class="backup-actions"><button class="btn" id="backupMake">백업 만들기</button><button class="btn" id="backupCopy">복사</button><button class="btn" id="backupRestore">복원</button></div><div id="backupStatus" class="sub" role="status"></div></details>
-<div class="settings-footer"><button class="btn" id="settingsDefaults">기본값</button><button class="btn" id="restart2">홈으로 (라운드 저장)</button><button class="btn" id="settingsDone">완료</button></div></div></div>
-<div class="overlay" id="introOverlay" role="button" tabindex="0" aria-label="모험 시작"><div id="introArt"></div><img id="introHero" alt=""><div class="intro-copy"><div class="title-mark">잊힌 왕좌</div><h1>던전 생존자</h1><p class="title-tagline">세 지역을 돌파하고 왕좌를 되찾아라.</p></div><div class="intro-hint" id="introHint">터치하여 오프닝 건너뛰기</div></div><div id="touchFxLayer" aria-hidden="true"></div>
+<div class="settings-footer"><button class="btn" id="settingsDefaults">기본값</button><button class="btn" id="restart2">저장하고 홈으로</button><button class="btn" id="settingsDone">완료</button></div></div></div>
+<div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal"><div class="modalhead"><h2 id="confirmTitle">저장 데이터 복원</h2></div><p>현재 저장된 진행 기록을 백업 데이터로 교체할까요?</p><div class="confirm-actions"><button class="btn" id="cancelRestore">취소</button><button class="btn" id="confirmRestore">복원</button></div></div></div><div class="overlay" id="introOverlay" role="button" tabindex="0" aria-label="모험 시작"><div id="introArt"></div><img id="introHero" alt=""><div class="intro-copy"><div class="title-mark">잊힌 왕좌</div><h1>던전 생존자</h1><p class="title-tagline">세 지역을 돌파하고 왕좌를 되찾아라.</p></div><div class="intro-hint" id="introHint">터치하여 오프닝 건너뛰기</div></div><div id="touchFxLayer" aria-hidden="true"></div>
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);let VW=960,VH=600,W=1440,H=900,p,enemies=[],fx=[],keys={},touch={x:0,y:0},last=0,state,paused,chosen,logText;
@@ -1088,12 +1190,12 @@ function clearCombat(){clearPresentation();evoTimers={};resetWaves();pendingMele
 function hideOverlays(){cancelRewardRoll();resetSummon();closeRecipes();for(const id of ['homeOverlay','classOverlay','rewardOverlay','gameOver','buildOverlay','introOverlay','stageResult','gearOverlay'])$(id).classList.remove('show')}
 function runSave(phase){persist(SAVE_KEY,{version:1,chosen,stage,round,totalKills,runId:runStats.id,stats:runStats,equipment:runGear,build:{...build},classLevel,hp:p.hp,phase,runLevel,runXp,legacyReward,combat:packCombat(),offers:phase==='reward'?[...offerIds]:[]})}
 function currentSave(){let a=loadObject(SAVE_KEY);if(!a||a.version!==1||(a.runId&&a.runId===meta.lastCompletedRun)||!unlocked(a.chosen)||!Number.isInteger(a.stage)||a.stage<1||a.stage>Math.min(MAX_STAGE,meta.cleared+1)||!Number.isInteger(a.round)||a.round<1||a.round>10||!['playing','reward'].includes(a.phase)||!Number.isFinite(a.hp)||a.hp<=0||a.combat!=null&&!combatValid(a.combat)||a.phase==='reward'&&a.round===10&&!a.combat)return null;return a}
-function showHome(message=''){sound.music('map');clearInput();state='home';paused=true;buildOpen=false;p=null;clearCombat();hideOverlays();setPauseIndicator();$('homeOverlay').classList.add('show');$('floorLabel').textContent='스테이지 선택';$('homeResult').textContent=message;$('homeResult').style.display=message?'block':'none';$('homeProgress').textContent='클리어 '+meta.cleared+' / '+MAX_STAGE+' 스테이지'+' · v17';$('worldProgressFill').style.width=100*meta.cleared/MAX_STAGE+'%';$('homeSummon').textContent='소환 ◆'+xpNum(meta.economy.coins);let save=currentSave();$('continueRun').style.display=save?'block':'none';if(save)$('continueRun').textContent='이어하기 · '+save.stage+'스테이지 '+save.round+'라운드';renderAdventureMap();msg('스테이지를 선택해 모험을 시작하세요.')}
+function showHome(message=''){sound.music('map');clearInput();state='home';paused=true;buildOpen=false;p=null;clearCombat();hideOverlays();setPauseIndicator();$('homeOverlay').classList.add('show');$('floorLabel').textContent='스테이지 선택';$('homeResult').textContent=message;$('homeResult').style.display=message?'block':'none';$('homeProgress').textContent='클리어 '+meta.cleared+' / '+MAX_STAGE+' 스테이지'+' · v18';$('worldProgressFill').style.width=100*meta.cleared/MAX_STAGE+'%';$('homeSummon').textContent='소환 ◆'+xpNum(meta.economy.coins);let save=currentSave();$('continueRun').style.display=save?'block':'none';if(save)$('continueRun').textContent='이어하기 · '+save.stage+'스테이지 '+save.round+'라운드';renderAdventureMap();msg('스테이지를 선택해 모험을 시작하세요.')}
 function start(k){if(!unlocked(k)||state!=='class'||classMode!=='stage')return;chosen=k;stage=selectedStage;round=1;classLevel=meta.profiles[k].level;build={};runLevel=1;runXp=0;legacyReward=false;totalKills=0;runStats=newRunStats();runGear=snapshotGear(k);offerIds=[];sound.unlock();sound.music(true);uiConfirm();initPlayer();beginRound()}
 function resumeRun(){let a=currentSave();if(!a){showHome('저장된 도전을 찾을 수 없어요.');return}chosen=a.chosen;stage=a.stage;round=a.round;classLevel=clamp(Math.floor(Number(a.classLevel)||meta.profiles[chosen].level),1,meta.profiles[chosen].level);build=migrateBuild(a.build);totalKills=Math.max(0,Math.floor(Number(a.totalKills)||0));runStats=restoreRunStats(a);runGear=snapshotGear(chosen,a.equipment||null);sound.unlock();sound.music(true);initPlayer(a.hp);runLevel=clamp(Math.floor(Number(a.runLevel)||1+Object.values(build).reduce((a,b)=>a+b,0)),1,100);runXp=Math.max(0,Math.floor(Number(a.runXp)||0));legacyReward=!!a.legacyReward||a.phase==='reward'&&!a.combat;if(combatValid(a.combat)){restoreCombat(a.combat);if(a.phase==='reward'){offerIds=Array.isArray(a.offers)?a.offers.slice():[];showReward(true)}}else if(a.phase==='reward'){sound.music(round===10?'boss':'battle');clearCombat();dungeonBackground=createDungeon();roundTotal=0;offerIds=Array.isArray(a.offers)?a.offers.slice():[];showReward(true)}else beginRound()}
 function roundSpec(s,r){let scale=1+.023*(s-1),small=r===10?1.04:1+.014*(r-1);return{normalCount:r===10?8+Math.floor((s-1)/5):12+Math.floor((s-1)/3),boss:r===10,hpScale:scale*small,damageScale:1+.027*(s-1)+.009*(r-1),speedScale:1+.009*(s-1)}}
 function beginRound(){hideOverlays();clearCombat();dungeonBackground=createDungeon();state='playing';paused=false;setPauseIndicator();clearInput();const ground=groundLimits(H*.58,p.r);p.y=(ground.top+ground.bottom)*.5;p.x=W/2;constrainGround(p);p.v=newVisual();p.shield=p.shieldRatio*p.maxHp;p.reflectCd=0;p.vampCd=0;resetDash();followCamera(true);let spec=roundSpec(stage,round);setupWaves(spec);sound.music(spec.boss?'boss':'battle');roundPresentation(spec.boss);if(spec.boss){sound.sfx('boss',.2);msg('보스 라운드 · '+bossName(stage)+'과 호위 몬스터를 모두 처치하세요!')}else msg(stage===1&&round===1&&meta.cleared===0?'이동하며 붉은 공격 범위를 피하세요. 2라운드부터 지형 함정이 등장합니다.':stage+'스테이지 · '+round+'라운드 시작! 적 '+roundTotal+'마리');runSave('playing');updateUI();last=performance.now()}
-function updateUI(){if(!p)return;$('hpText').textContent=Math.ceil(p.hp)+' / '+p.maxHp+(p.shield>1?' +'+Math.ceil(p.shield):'');$('hpFill').style.width=100*p.hp/p.maxHp+'%';$('remainingText').textContent=Math.max(0,roundTotal-roundKills)+' / '+roundTotal;$('remainingFill').style.width=(roundTotal?roundKills/roundTotal*100:100)+'%';$('attackText').textContent=Math.round(p.damage)+' / '+p.rate.toFixed(2)+'초';$('levelText').textContent='Lv.'+runLevel+' · '+runXp+'/'+runNeed(runLevel)+' XP';$('runXpFill').style.width=Math.min(100,runXp/runNeed(runLevel)*100)+'%';$('floorLabel').textContent=classes[chosen].name+' · ST '+stage+' · ROUND '+round+'/10';$('buildBtn').textContent='빌드 '+Object.values(build).reduce((a,b)=>a+b,0);updatePresentationHud();updateArenaHud()}
+function updateUI(){if(!p)return;$('hpText').textContent=Math.ceil(p.hp)+' / '+p.maxHp+(p.shield>1?' +'+Math.ceil(p.shield):'');$('hpFill').style.width=100*p.hp/p.maxHp+'%';$('remainingText').textContent=Math.max(0,roundTotal-roundKills)+' / '+roundTotal;$('remainingFill').style.width=(roundTotal?roundKills/roundTotal*100:100)+'%';$('attackText').textContent=Math.round(p.damage)+' / '+p.rate.toFixed(2)+'초';$('levelText').textContent='Lv.'+runLevel+' · '+runXp+'/'+runNeed(runLevel)+' XP';$('runXpFill').style.width=Math.min(100,runXp/runNeed(runLevel)*100)+'%';$('floorLabel').textContent=plainClassName(chosen)+' · '+stage+'스테이지 · '+round+'/10 라운드';$('buildBtn').textContent='빌드 '+Object.values(build).reduce((a,b)=>a+b,0);updatePresentationHud();updateArenaHud()}
 function nearest(from=p,exclude=null,max=Infinity){let t=null,d0=max;for(const e of enemies){if(e.hp<=0||exclude&&exclude.has(e.id))continue;let d=dist(from,e);if(d<d0){d0=d;t=e}}return t}
 // Cosmetic roulette only: the final three IDs are determined and saved before the animation.
 let rewardRoll=null,rewardSkipGuard=0;
@@ -1109,7 +1211,13 @@ function normalizeOffers(ids){
 }
 function rewardStatus(text){$('rewardSub').textContent=text}
 function rewardInstructions(){return '능력 1개 선택 후 전투 재개 · 진화 '+evolutionCount()+'/'+EVOLUTION_LIMIT+(offerIds.some(id=>evolutionById[id])?' · 진화 선택 가능':'')}
-function rewardCardHTML(t){return '<span class="reward-icon">'+t.icon+'</span><em>'+(t.kind==='evolution'?'진화 능력':t.kind==='special'?'특수 능력':'능력치')+' · '+(rank(t.id)+1)+' / '+t.max+'</em><b>'+t.name+'</b><span>'+t.desc+'</span>'+rewardSynergy(t)}
+const abilityAtlasCells={power:0,haste:1,range:2,health:3,speed:4,armor:5,crit:6,critPower:7,regen:8,multishot:9,compress:10,splash:11,ricochet:12,pierce:13,poison:14,freeze:15,lightning:16,execute:17,deathNova:18,vamp:19,barrier:20,thorn:21,momentum:22,steady:2,berserk:19,heavy:23,hunter:24,mend:8,echo:12,wideSwing:0,doubleStrike:9,bleed:19,mark:6,flurry:13,guard:5,precision:2,sweeping:22,lunge:4,evoBloodwind:18,evoVenom:14,evoRupture:7,evoBastion:5,evoArrowstorm:9,evoStarpath:13,evoAbsolute:15,evoJudgment:16,evoBloodpact:19,evoSanctuary:20,evoCascade:11,evoWindtrail:22};
+const atlasX=[0,251,502,752,1003,1254],atlasY=[0,250,500,731,969,1254];
+function abilityArt(t,cls='reward-icon'){
+ const i=abilityAtlasCells[t.id]??0,col=i%5,row=Math.floor(i/5),x=atlasX[col]+2,y=atlasY[row]+2,w=atlasX[col+1]-x-2,h=atlasY[row+1]-y-2;
+ return '<span aria-hidden="true" class="'+cls+' ability-art" style="--atlas-size:'+(125400/w).toFixed(3)+'% '+(125400/h).toFixed(3)+'%;--atlas-pos:'+(100*x/(1254-w)).toFixed(3)+'% '+(100*y/(1254-h)).toFixed(3)+'%"></span>'
+}
+function rewardCardHTML(t){return abilityArt(t)+'<em>'+(t.kind==='evolution'?'진화 능력':t.kind==='special'?'특수 능력':'능력치')+' · '+(rank(t.id)+1)+' / '+t.max+'</em><b>'+t.name+'</b><span>'+t.desc+'</span>'+rewardSynergy(t)}
 function newRewardCard(id,spinning=false){
  const t=traits[id],card=document.createElement('button');
  card.type='button';card.className='choice reward-card reward-kind-'+t.kind;card.dataset.rewardId=id;card.onclick=()=>chooseReward(id);card.disabled=spinning;
@@ -1126,7 +1234,7 @@ function renderFinalRewards(){
  g.innerHTML='';for(const card of finalCards)g.appendChild(card)
 }
 function previewReel(slot){
- const pool=slot.pool;let t=pool[(slot.cursor++)%pool.length];slot.card.innerHTML='<div class="reel-window"><div class="reel-item"><span class="reward-icon">'+t.icon+'</span><b>'+t.name+'</b><span class="reel-label">능력 추첨 중…</span></div></div>';
+ const pool=slot.pool;let t=pool[(slot.cursor++)%pool.length];slot.card.innerHTML='<div class="reel-window"><div class="reel-item">'+abilityArt(t)+'<b>'+t.name+'</b><span class="reel-label">능력 추첨 중…</span></div></div>';
 }
 function landReel(slot,animate=true){
  if(slot.done)return;slot.done=true;const t=traits[slot.id];slot.card.className='choice reward-card reward-kind-'+t.kind+(animate?' reel-landed':'');slot.card.innerHTML=rewardCardHTML(t);slot.card.setAttribute('aria-label',t.name+' '+t.desc);slot.card.disabled=true;
@@ -1144,7 +1252,7 @@ function finishRewardRoll(skip=false){
 function updateRewardRoll(now){
  const roll=rewardRoll;if(!roll)return;
  if(state!=='reward'||!$('rewardOverlay').classList.contains('show')){cancelRewardRoll();return}
- if(document.hidden||settingsOpen||buildOpen)return;
+ if(document.hidden||settingsOpen||buildOpen||nativeMenuHeld)return;
  let tick=false,landed=0;
  for(const slot of roll.slots){if(slot.done)continue;const elapsed=Math.max(0,now-roll.started);if(elapsed>=slot.duration){landReel(slot);landed++;continue}
  if(now>=slot.next){previewReel(slot);tick=true;const progress=elapsed/slot.duration;slot.next=now+68+Math.pow(progress,2.8)*125}
@@ -1313,14 +1421,14 @@ function drawTelegraph(t){
 }
 
 function moveEnemyShots(dt){for(let i=enemyShots.length-1;i>=0;i--){let q=enemyShots[i],x=q.x,y=q.y;q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;if(segmentDistance(x,y,q.x,q.y,p.x,p.y).d<p.r+7){damagePlayer(q.damage);q.life=0}if(q.life<=0||q.x<0||q.x>W||q.y<0||q.y>H)enemyShots.splice(i,1);if(state!=='playing')break}}
-function update(dt,elapsed=dt){if(state!=='playing'||paused||document.hidden)return;if(battleLevelUp())return;runStats.seconds+=Math.max(0,elapsed);phaseElapsed+=dt;animClock+=dt;presentationTick(dt);updateWaves();for(let i=visualFx.length-1;i>=0;i--){visualFx[i].life-=dt;if(visualFx[i].life<=0)visualFx.splice(i,1)}for(let i=fx.length-1;i>=0;i--){let f=fx[i];f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.life<=0)fx.splice(i,1)}visualTick(p.v,dt);p.reflectCd=Math.max(0,p.reflectCd-dt);p.vampCd=Math.max(0,p.vampCd-dt);heal(p.regen*dt);
+function update(dt,elapsed=dt){if(state!=='playing'||paused||document.hidden||nativeMenuHeld)return;if(battleLevelUp())return;runStats.seconds+=Math.max(0,elapsed);phaseElapsed+=dt;animClock+=dt;presentationTick(dt);updateWaves();for(let i=visualFx.length-1;i>=0;i--){visualFx[i].life-=dt;if(visualFx[i].life<=0)visualFx.splice(i,1)}for(let i=fx.length-1;i>=0;i--){let f=fx[i];f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.life<=0)fx.splice(i,1)}visualTick(p.v,dt);p.reflectCd=Math.max(0,p.reflectCd-dt);p.vampCd=Math.max(0,p.vampCd-dt);heal(p.regen*dt);
  travelPlayer(dt);tickFloorTrap(dt);if(state!=='playing')return;
  attackTimer-=dt;if(attackTimer<=0&&shoot())attackTimer=p.rate/(1+(phaseElapsed%10<3?.15*relicPower('clock'):0));moveMelee(dt);moveProjectiles(dt);if(battleLevelUp())return;if(!enemies.length){clearRound();return}moveEnemies(dt);if(state!=='playing')return;if(battleLevelUp())return;if(!enemies.length){clearRound();return}moveEnemyShots(dt);if(state!=='playing')return;if(battleLevelUp())return;updateUI()}
-function openBuild(){if(!p||buildOpen||rewardRoll||!['playing','reward'].includes(state))return;buildOpen=true;buildWasPlaying=state==='playing'&&!paused;if(state==='playing')paused=true;clearInput();setPauseIndicator();let c=classes[chosen];$('buildTitle').textContent=c.name+' · 전투 Lv.'+runLevel+' / 클래스 '+classLevel;$('buildStats').innerHTML=statGrid(p,true)+'<div class="stat-equipment">'+equipmentLabel(runGear||starterGear(chosen))+'</div><small class="stat-footnote">기본 피해는 표시 공격력과 동일합니다. 치명타, 추가 타격 및 조건부 능력은 각각 별도 적용됩니다.</small>';$('buildPassives').innerHTML=c.passives.map(([lv,n,d])=>'<div class="passive-line '+(classLevel>=lv?'on':'off')+'"><strong>Lv.'+lv+' '+n+'</strong> · '+(classLevel>=lv?'':'잠김 · ')+d+'</div>').join('');$('buildList').innerHTML=Object.keys(build).length?Object.entries(build).map(([id,n])=>'<div class="build-item"><b>'+traits[id].icon+' '+traits[id].name+' ×'+n+'</b><span>'+traits[id].desc+'</span></div>').join(''):'<p>아직 획득한 능력이 없습니다.</p>';renderBuildEvolutions();$('buildOverlay').classList.add('show')}
+function openBuild(){if(!p||buildOpen||rewardRoll||!['playing','reward'].includes(state))return;buildOpen=true;buildWasPlaying=state==='playing'&&!paused;if(state==='playing')paused=true;clearInput();setPauseIndicator();let c=classes[chosen];$('buildTitle').textContent=c.name+' · 전투 Lv.'+runLevel+' / 클래스 '+classLevel;$('buildStats').innerHTML=statGrid(p,true)+'<div class="stat-equipment">'+equipmentLabel(runGear||starterGear(chosen))+'</div><small class="stat-footnote">기본 피해는 표시 공격력과 동일합니다. 치명타, 추가 타격 및 조건부 능력은 각각 별도 적용됩니다.</small>';$('buildPassives').innerHTML=c.passives.map(([lv,n,d])=>'<div class="passive-line '+(classLevel>=lv?'on':'off')+'"><strong>Lv.'+lv+' '+n+'</strong> · '+(classLevel>=lv?'':'잠김 · ')+d+'</div>').join('');$('buildList').innerHTML=Object.keys(build).length?Object.entries(build).map(([id,n])=>'<div class="build-item">'+abilityArt(traits[id],'build-icon')+'<b>'+traits[id].name+' ×'+n+'</b><span>'+traits[id].desc+'</span></div>').join(''):'<p>아직 획득한 능력이 없습니다.</p>';renderBuildEvolutions();$('buildOverlay').classList.add('show')}
 function closeBuild(){if(!buildOpen)return;closeRecipes();buildOpen=false;$('buildOverlay').classList.remove('show');if(buildWasPlaying&&state==='playing'&&!document.hidden){paused=false;last=performance.now()}setPauseIndicator();clearInput()}
 
 const SPRITE_URLS={"boss":"assets/boss.webp"};
-const ASSET_URLS={"map":"assets/map.webp","heroes":"assets/heroes.webp","enemies":"assets/enemies.webp","intro":"assets/intro-hero.webp","introMap":"assets/intro-map.webp","terrain0":"assets/terrain-0.webp","terrain1":"assets/terrain-1.webp","terrain2":"assets/terrain-2.webp","terrain3":"assets/terrain-3.webp","terrain4":"assets/terrain-4.webp","terrain5":"assets/terrain-5.webp","terrain6":"assets/terrain-6.webp","terrain7":"assets/terrain-7.webp","terrain8":"assets/terrain-8.webp"};
+const ASSET_URLS={"props":"assets/environment-props.webp","map":"assets/map.webp","heroes":"assets/heroes.webp","enemies":"assets/enemies.webp","intro":"assets/intro-hero.webp","introMap":"assets/intro-map.webp","terrain0":"assets/terrain-0.webp","terrain1":"assets/terrain-1.webp","terrain2":"assets/terrain-2.webp","terrain3":"assets/terrain-3.webp","terrain4":"assets/terrain-4.webp","terrain5":"assets/terrain-5.webp","terrain6":"assets/terrain-6.webp","terrain7":"assets/terrain-7.webp","terrain8":"assets/terrain-8.webp"};
 const spriteImages={};
 for(const [key,url] of Object.entries({...SPRITE_URLS,...ASSET_URLS})){const img=new Image();img.src=url;spriteImages[key]=img}
 const heroRows={warrior:0,rogue:1,archer:2,mage:3},enemyRows={slime:0,goblin:1,skeleton:2,imp:3,wolf:4,beetle:5};
@@ -1354,15 +1462,54 @@ function advanceGait(a,x0,y0,emit=true){
  if(emit&&a.v.stepDistance>=37&&fx.length<180){a.v.stepDistance%=37;let color=['#e6d5a276','#e1f6ffb0','#eab38c8a'][Math.floor((stage-1)/10)];
  for(let j=0;j<2;j++)fx.push({x:a.x+(j?5:-5),y:a.y+2,vx:rand(-18,18),vy:rand(-12,4),life:.24,max:.24,color})}
 }
+let softShadow=null;
+function actorShadow(c,x,y,r){
+ if(!softShadow){softShadow=document.createElement('canvas');softShadow.width=128;softShadow.height=64;let g=softShadow.getContext('2d');g.save();g.scale(1,.5);let fill=g.createRadialGradient(64,64,4,64,64,62);fill.addColorStop(0,'rgba(12,25,30,.65)');fill.addColorStop(.46,'rgba(13,24,27,.37)');fill.addColorStop(1,'rgba(14,25,30,0)');g.fillStyle=fill;g.fillRect(0,0,128,128);g.restore()}
+ c.drawImage(softShadow,x-r*2.05,y-r*.82,r*4.1,r*1.64);
+ c.globalAlpha*=.66;c.drawImage(softShadow,x-r*1.10,y-r*.40,r*2.2,r*.80);c.globalAlpha/=.66
+}
+// Presentation-only environment props. Layout is deterministic and uses no
+// combat RNG, leaving the spawn sequence, paths, collisions and balance intact.
+let arenaProps=[];
+function sceneryHash(n){let v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+function sceneryPlan(w,h,s,r){
+ const seed=s*43+r*17,span=Math.min(w,h),flat=[],tall=[];
+ const anchors=[[.43,.59],[.22,.31],[.67,.37],[.71,.80],[.15,.68],[.85,.63]];
+ for(let i=0;i<anchors.length;i++){
+  let [u,v]=anchors[i],a=sceneryHash(seed+i*13),b=sceneryHash(seed+i*17+7),y=(v+(b-.5)*.09)*h,bounds=groundLimits(y,0,s,r,w,h);
+  let x=bounds.left+(bounds.right-bounds.left)*(u+(a-.5)*.10);
+  flat.push({x,y:bounds.y,kind:i<2?0:1,size:span*(i===0?.235:i===1?.145+a*.022:.092+a*.044),flip:i%2===0,opacity:i<2?.82:.84})
+ }
+ for(const [i,v] of [.30,.51,.75].entries()){
+  let y=v*h,bounds=groundLimits(y,16,s,r,w,h),size=span*(.16+.03*sceneryHash(seed+i+120)),side=(i+s+r)%2===0;
+  // Tall scenery sits outside the walkable edge, not in a collision-free path.
+  let x=side?bounds.left-size*.42:bounds.right+size*.42;
+  tall.push({x,y:bounds.y,kind:2,size,flip:side,opacity:1})
+ }
+ return {flat,tall}
+}
+function paintScenery(c,obj,z){
+ const im=spriteImages.props;if(!im||!im.complete||!im.naturalWidth)return;
+ let sw=im.naturalWidth/3,sh=im.naturalHeight/3,sz=obj.size;
+ c.save();c.globalAlpha*=obj.opacity;c.translate(obj.x,obj.y);if(obj.flip)c.scale(-1,1);
+ // Flat assets are anchored around their central footprint; raised assets
+ // are anchored at their feet, drawn in y-depth order with other actors.
+ c.drawImage(im,obj.kind*sw,z*sh,sw,sh,-sz*.5,obj.kind===2?-sz*.84:-sz*.49,sz,sz);
+ c.restore()
+}
 function paintTerrain(c,w,h,s,r){
  const zone=Math.floor((s-1)/10),idx=terrainIndex(s,r),im=spriteImages['terrain'+idx],cam=terrainCamera(w,h);
  c.fillStyle=['#799977','#91aec8','#b68061'][zone];c.fillRect(0,0,w,h);
  if(im&&im.complete&&im.naturalWidth){let tw=im.naturalWidth,th=im.naturalHeight;c.drawImage(im,cam.sx*tw,cam.sy*th,cam.sw*tw,cam.sh*th,0,0,w,h)}
+ for(const obj of sceneryPlan(w,h,s,r).flat)paintScenery(c,obj,zone);
  c.fillStyle=['rgba(250,213,123,.035)','rgba(207,240,255,.055)','rgba(255,195,125,.045)'][zone];c.fillRect(0,0,w,h);
  let shade=c.createRadialGradient(w*.5,h*.49,h*.20,w*.5,h*.49,Math.max(w,h)*.62);shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(19,25,36,.15)');c.fillStyle=shade;c.fillRect(0,0,w,h);
+ // Baked atmospheric perspective. Not a per-frame full-screen blur.
+ let depth=c.createLinearGradient(0,0,0,h);depth.addColorStop(0,['#b5d7c03b','#c6e6f644','#e6ab8d2c'][zone]);depth.addColorStop(.43,'#ffffff00');depth.addColorStop(.78,'#20344108');depth.addColorStop(1,'#10283130');c.fillStyle=depth;c.fillRect(0,0,w,h);
+ let light=c.createRadialGradient(w*.21,h*.13,0,w*.21,h*.13,w*.64);light.addColorStop(0,['#fff6c038','#ddf8ff31','#ffd7a52a'][zone]);light.addColorStop(1,'#ffffff00');c.fillStyle=light;c.fillRect(0,0,w,h);
 }
 function createDungeon(){
- const bg=document.createElement('canvas');bg.width=W;bg.height=H;paintTerrain(bg.getContext('2d'),W,H,stage,round);return bg
+ const bg=document.createElement('canvas');bg.width=W;bg.height=H;arenaProps=sceneryPlan(W,H,stage,round).tall;paintTerrain(bg.getContext('2d'),W,H,stage,round);return bg
 }
 // Foot anchors calibrated per frame so the transparent sprite padding does not
 // separate the visible feet from the shadow. Art frame coordinates are ratios.
@@ -1380,8 +1527,7 @@ function paintActor(c,key,x,y,h,v,r,color,hit=0,preview=false,forcedFrame=null){
  if(key==='slime'&&walk)bob=Math.abs(Math.sin(gait))*h*.065;
  c.save();c.translate(x,y);
  // Diffuse shadow plus tight contact shadow, precisely at the ground position.
- c.fillStyle='#14272436';c.beginPath();c.ellipse(4,2,r*1.55,r*.54,0,0,Math.PI*2);c.fill();
- c.fillStyle='#17251e72';c.beginPath();c.ellipse(0,0,r*1.02,r*.29,0,0,Math.PI*2);c.fill();
+ actorShadow(c,3,2,r);
  c.translate(v.face*strike*(hero?4:7),-bob);c.scale(v.face*(1+strike*.035),1+breath+strike*.025);
  if(key==='boss')c.rotate(-v.face*strike*.16);
  if(atlas&&atlas.complete&&atlas.naturalWidth>0){
@@ -1408,6 +1554,7 @@ function drawVisual(f){
 function terrainIndex(s=stage,r=round){return Math.floor((s-1)/10)*3+(r===10?2:(s+r-2)%3)}
 let dungeonBackground=createDungeon();
 for(let i=0;i<9;i++)spriteImages['terrain'+i].onload=()=>{if(terrainIndex(stage,round)===i)dungeonBackground=createDungeon();previewBgKey=''};
+spriteImages.props.onload=()=>{dungeonBackground=createDungeon();previewBgKey=''};
 function drawAtmosphere(){let z=Math.floor((stage-1)/10);ctx.save();ctx.fillStyle=['#fff4b7a0','#effbffbb','#ffd090b0'][z];for(let i=0;i<14;i++){let x=(i*173+animClock*(z===1?14:10))%W,y=(i*79-animClock*(z===1?-10:12)+H*100)%H;ctx.globalAlpha=.4+.3*Math.sin(animClock+i);ctx.beginPath();ctx.arc(x,y,z===1?2:1.6,0,Math.PI*2);ctx.fill()}ctx.restore()}
 
 function lineGlow(x1,y1,x2,y2,color,width=3){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
@@ -1440,13 +1587,14 @@ function draw(){
  for(const t of telegraphs)drawTelegraph(t);drawFloorTrap();
  if(p.shield>0)circleFx(p.x,p.y,24,'#9cdcff88',3);
  ctx.save();ctx.strokeStyle=classes[chosen].color+'bd';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*1.19*groundDepth(p.y),p.r*.48*groundDepth(p.y),0,0,Math.PI*2);ctx.stroke();ctx.restore();
- const actors=enemies.map(e=>({e,y:e.y}));actors.push({player:true,y:p.y});actors.sort((a,b)=>a.y-b.y);
+ const actors=enemies.map(e=>({e,y:e.y}));actors.push({player:true,y:p.y});for(const prop of arenaProps)actors.push({prop,y:prop.y});actors.sort((a,b)=>a.y-b.y);
  for(const actor of actors){
+   if(actor.prop){paintScenery(ctx,actor.prop,Math.floor((stage-1)/10));continue}
    if(actor.player){drawSprite(chosen,p.x,p.y,104,p.v,p.r,classes[chosen].color,p.v.hurt);continue}
    const e=actor.e,h=enemyHeight(e);drawSprite(e.art,e.x,e.y,h,e.v,e.r,e.boss?'#9d3154':'#a84b60',e.flash);
    if(e.boss)continue;const depth=groundDepth(e.y),barY=e.y-h*depth*.99-7,bw=Math.max(28,e.r*2)*depth;
-   ctx.fillStyle='#20151e';ctx.fillRect(e.x-bw/2-1,barY-1,bw+2,6);
-   ctx.fillStyle=e.boss?'#f3bb59':'#e47a82';ctx.fillRect(e.x-bw/2,barY,bw*Math.max(0,e.hp/e.max),4);
+   // Suppress full-health bars to keep the battlefield quiet; wounded enemies remain readable.
+   if(e.hp<e.max||e.flash>0){ctx.fillStyle='#13222ae6';ctx.fillRect(e.x-bw/2-1,barY-1,bw+2,6);ctx.fillStyle='#d97476';ctx.fillRect(e.x-bw/2,barY,bw*Math.max(0,e.hp/e.max),4);ctx.fillStyle='#f2b5a080';ctx.fillRect(e.x-bw/2,barY,bw*Math.max(0,e.hp/e.max),1)}
    if(e.boss){ctx.fillStyle='#ffd7d1';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText(bossName(stage),e.x,barY-5)}
  }
  for(const f of visualFx)drawVisual(f);
@@ -1588,7 +1736,7 @@ function paintDamageLabels(){
  if(!prefs.damageNumbersOn)return;
  for(const a of damageLabels){
   const f=clamp(a.life/a.max,0,1),size=a.crit?27:a.hostile?23:19;
-  ctx.save();ctx.globalAlpha=Math.min(1,f*3);ctx.font='900 '+size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=3.8;ctx.strokeStyle='#0b1420db';
+  ctx.save();ctx.globalAlpha=Math.min(1,f*3);ctx.font='750 '+size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=3.1;ctx.strokeStyle='#101e28ed';
   const txt=(a.hostile?'−':'')+(a.value<1?Math.max(.1,Math.round(a.value*10)/10):Math.round(a.value));ctx.strokeText(txt,a.x,a.y);ctx.fillStyle=a.hostile?'#ffa099':a.crit?'#ffe391':'#fff7e7';ctx.fillText(txt,a.x,a.y);
   if(a.crit){ctx.font='bold 12px system-ui';ctx.strokeText('치명타',a.x,a.y-21);ctx.fillText('치명타',a.x,a.y-21)}ctx.restore()
  }
@@ -1719,7 +1867,7 @@ function renderRecipes(){
  const list=$('recipeList');list.innerHTML='';
  const pool=evolutionDefs.filter(e=>recipeFilter==='all'||recipeFilter==='compatible'&&recipeStyle(e)||recipeFilter==='common'&&e.style==='all'||recipeFilter===e.style);
  for(const e of pool){let node=document.createElement('article');node.className='recipe-card'+(inRun&&rank(e.id)?' evolved':inRun&&recipeReady(e)?' ready':'');node.style.setProperty('--evo-color',e.color);
- node.innerHTML='<div class="recipe-card-head"><span class="recipe-icon">'+e.icon+'</span><div><b>'+e.name+'</b><small>'+recipeStyleName(e)+' · '+recipeStatus(e,inRun)+'</small></div></div>'+recipeIngredients(e,inRun)+'<p>'+e.desc+'</p>';
+ node.innerHTML='<div class="recipe-card-head">'+abilityArt(e,'recipe-icon')+'<div><b>'+e.name+'</b><small>'+recipeStyleName(e)+' · '+recipeStatus(e,inRun)+'</small></div></div>'+recipeIngredients(e,inRun)+'<p>'+e.desc+'</p>';
  list.appendChild(node)}
 }
 function rewardSynergy(t){
@@ -1919,7 +2067,7 @@ function loadSettingsUI(){
 }
 function applySettings(){storePrefs();loadSettingsUI();layoutJoystick();sound.apply();if(!prefs.tapEffectOn)clearTapPulses();if(!prefs.rouletteOn&&rewardRoll)finishRewardRoll(true);if(!prefs.cinematicOn){impactShake=0;comboLeft=0;bannerLeft=0;$('roundBanner').classList.remove('show');$('comboHud').classList.remove('show');$('battleVignette').style.opacity='0';canvas.style.transform='';if(drawReveal)revealSummon()}if(!prefs.damageNumbersOn)damageLabels=[]}
 function openSettings(){if(settingsOpen)return;sound.unlock();uiConfirm();settingsOpen=true;wasPlaying=state==='playing'&&!paused;if(state==='playing')paused=true;setPauseIndicator();clearInput();loadSettingsUI();$('backupSection').style.display=state==='home'?'':'none';$('backupText').value='';$('backupStatus').textContent='';$('settingsOverlay').classList.add('show');$('restart2').style.display=['home','class','over','result','gear'].includes(state)?'none':''}
-function closeSettings(){if(!settingsOpen)return;settingsOpen=false;$('settingsOverlay').classList.remove('show');if(wasPlaying&&state==='playing'&&!document.hidden){paused=false;last=performance.now()}setPauseIndicator();uiConfirm();clearInput()}
+function closeSettings(){if(!settingsOpen)return;cancelRestore();settingsOpen=false;$('settingsOverlay').classList.remove('show');if(wasPlaying&&state==='playing'&&!document.hidden){paused=false;last=performance.now()}setPauseIndicator();uiConfirm();clearInput()}
 // An explicit portable save code allows reinstalling without losing progression.
 function exportBackup(){
  if(state!=='home'||!settingsOpen)return;
@@ -1934,6 +2082,8 @@ async function copyBackup(){
  try{if(document.execCommand('copy')){$('backupStatus').textContent='복사했습니다. 메모장 등에 붙여넣으세요.';return}}catch(_){}
  $('backupStatus').textContent='문자열을 길게 눌러 전체 선택 후 복사하세요.'
 }
+let pendingRestore=null;
+function cancelRestore(){pendingRestore=null;$('confirmOverlay').classList.remove('show')}
 function restoreBackup(){
  if(state!=='home'||!settingsOpen)return;
  const raw=$('backupText').value.trim();let x;
@@ -1943,7 +2093,10 @@ function restoreBackup(){
   if(x?.game!=='dungeon-survivor'||x.schema!==1||x.meta?.version!==1||!x.meta.profiles||!Object.keys(classes).every(k=>x.meta.profiles[k]&&Number.isFinite(x.meta.profiles[k].level))||!x.settings||typeof x.settings!=='object'||Array.isArray(x.settings))throw Error();
   if(x.run!=null&&(!x.run.chosen||!classes[x.run.chosen]||!['playing','reward'].includes(x.run.phase)||x.run.version!==1||!Number.isInteger(x.run.stage)||!Number.isInteger(x.run.round)||!Number.isFinite(x.run.hp)))throw Error();
  }catch(_){$('backupStatus').textContent='유효하지 않은 백업 문자열입니다. 처음부터 끝까지 복사했는지 확인하세요.';return}
- if(!window.confirm('현재 저장 데이터를 백업 데이터로 교체할까요?'))return;
+ pendingRestore=x;$('confirmOverlay').classList.add('show');uiConfirm()
+}
+function confirmRestoredBackup(){
+ const x=pendingRestore;if(!x||state!=='home'||!settingsOpen){cancelRestore();return}cancelRestore();
  const keys=[META_KEY,'dungeon.settings.v1',SAVE_KEY],old=keys.map(k=>localStorage.getItem(k));
  try{
   localStorage.setItem(META_KEY,JSON.stringify(x.meta));localStorage.setItem(keys[1],JSON.stringify(x.settings));
@@ -1951,7 +2104,7 @@ function restoreBackup(){
   meta=readMeta();prefs=readPrefs();persist(META_KEY,meta);storePrefs();closeSettings();layoutJoystick();sound.apply();$('backupText').value='';showHome('저장 데이터 복원 완료');
  }catch(_){for(let i=0;i<keys.length;i++)try{if(old[i]===null)localStorage.removeItem(keys[i]);else localStorage.setItem(keys[i],old[i])}catch(e){}meta=readMeta();prefs=readPrefs();$('backupStatus').textContent='복원 실패. 기존 저장을 유지했습니다.'}
 }
-$('backupMake').onclick=exportBackup;$('backupCopy').onclick=copyBackup;$('backupRestore').onclick=restoreBackup;
+$('backupMake').onclick=exportBackup;$('backupCopy').onclick=copyBackup;$('backupRestore').onclick=restoreBackup;$('cancelRestore').onclick=cancelRestore;$('confirmRestore').onclick=confirmRestoredBackup;
 
 $('tapEffectOn').onchange=()=>{prefs.tapEffectOn=$('tapEffectOn').checked;applySettings()};
 $('rouletteOn').onchange=()=>{prefs.rouletteOn=$('rouletteOn').checked;applySettings()};
@@ -1975,18 +2128,37 @@ function syncViewport(){
  clearInput();
 }
 window.addEventListener('resize',()=>{clearTapPulses();syncViewport();if(state==='home'){placeMapPaths();scrollWorldTo(mapRegion,false)}if(state==='class')drawCharacterScreen(performance.now())});
+let nativeMenuHeld=false,nativeMenuWasPlaying=false;
+function saveCurrentCheckpoint(){
+ if(!p||!runStats||!['playing','reward'].includes(state))return false;
+ if(state==='playing'&&!combatValid(packCombat()))return false;
+ if(state==='reward'&&!legacyReward&&!combatValid(packCombat()))return false;
+ runSave(state==='reward'?'reward':'playing');const saved=currentSave();return !!saved&&saved.runId===runStats.id&&saved.round===round&&saved.totalKills===totalKills&&saved.hp===p.hp&&saved.runXp===runXp&&saved.runLevel===runLevel&&saved.phase===(state==='reward'?'reward':'playing')&&JSON.stringify(saved.combat)===JSON.stringify(packCombat())
+}
+window.dungeonPauseForNativeMenu=()=>{
+ if(nativeMenuHeld)return 'paused';
+ nativeMenuHeld=true;nativeMenuWasPlaying=state==='playing'&&!paused&&!settingsOpen&&!buildOpen;
+ clearInput();if(state==='playing'){paused=true;setPauseIndicator()}
+ return saveCurrentCheckpoint()?'saved':p&&['playing','reward'].includes(state)?'checkpoint':'home'
+};
+window.dungeonResumeFromNativeMenu=()=>{
+ if(!nativeMenuHeld)return;
+ let resume=nativeMenuWasPlaying;nativeMenuHeld=false;nativeMenuWasPlaying=false;
+ if(resume&&state==='playing'&&!settingsOpen&&!buildOpen&&!recipeOpen&&!document.hidden){paused=false;last=performance.now();setPauseIndicator()}
+ clearInput()
+};
 window.addEventListener('blur',()=>{clearInput();if(state==='playing'){if(settingsOpen)wasPlaying=false;if(buildOpen)buildWasPlaying=false;paused=true;setPauseIndicator()}});
 document.addEventListener('visibilitychange',()=>{sound.hidden();if(document.hidden){clearTapPulses();clearInput();if(state==='playing'){if(settingsOpen)wasPlaying=false;if(buildOpen)buildWasPlaying=false;paused=true;setPauseIndicator()}}});
 window.addEventListener('pagehide',()=>{sound.music(false);clearTapPulses();clearInput()});
 document.addEventListener('pointerdown',uiTap,{capture:true,passive:true});
 document.addEventListener('pointerup',()=>{if(prefs.sfxOn)sound.unlock()},{capture:true,passive:true});
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(state==='intro'&&[' ','enter','escape'].includes(k)){e.preventDefault();tapIntro();return}if(k==='escape'){if(recipeOpen)closeRecipes();else if(settingsOpen)closeSettings();else if(buildOpen)closeBuild();else if(state==='gear'&&drawReveal)summonAction();else if(state==='class'||state==='result'||state==='gear')showHome();else openSettings();return}if(recipeOpen||settingsOpen||buildOpen||e.target&&['INPUT','BUTTON'].includes(e.target.tagName))return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key===' '&&!e.repeat){dodge();return}keys[e.key.length===1?k:e.key]=true;if(k==='b'&&!e.repeat){openBuild()}});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(state==='intro'&&[' ','enter','escape'].includes(k)){e.preventDefault();tapIntro();return}if(k==='escape'){if(pendingRestore)cancelRestore();else if(recipeOpen)closeRecipes();else if(settingsOpen)closeSettings();else if(buildOpen)closeBuild();else if(state==='gear'&&drawReveal)summonAction();else if(state==='class'||state==='result'||state==='gear')showHome();else openSettings();return}if(recipeOpen||settingsOpen||buildOpen||e.target&&['INPUT','BUTTON'].includes(e.target.tagName))return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key===' '&&!e.repeat){dodge();return}keys[e.key.length===1?k:e.key]=true;if(k==='b'&&!e.repeat){openBuild()}});
 window.addEventListener('keyup',e=>keys[e.key.length===1?e.key.toLowerCase():e.key]=false);
 $('dodgeBtn').onclick=dodge;$('buildBtn').onclick=openBuild;$('rewardBuild').onclick=openBuild;$('buildDone').onclick=closeBuild;
 $('homeSummon').onclick=()=>openGear('summon');$('homeGear').onclick=()=>openGear('inventory');$('gearHome').onclick=()=>showHome();$('drawOne').onclick=()=>drawItems(1);$('drawTen').onclick=()=>drawItems(10);$('classHome').onclick=()=>showHome();$('continueRun').onclick=resumeRun;$('homeRoster').onclick=openRoster;$('homeRecipes').onclick=openRecipes;$('recipeDone').onclick=closeRecipes;$('characterStart').onclick=confirmCharacter;$('homeNext').onclick=()=>selectStage(Math.min(MAX_STAGE,meta.cleared+1));$('mapPrev').onclick=()=>scrollWorldTo(mapRegion-1);$('mapNext').onclick=()=>scrollWorldTo(mapRegion+1);$('stageGrid').addEventListener('scroll',onWorldScroll,{passive:true});
 $('pauseBtn').onclick=()=>{if(settingsOpen||buildOpen||state!=='playing')return;sound.unlock();uiConfirm();paused=!paused;setPauseIndicator();clearInput();last=performance.now()};
 $('restart').onclick=()=>{sound.unlock();uiConfirm();showHome()};$('resultHome').onclick=()=>{if(state==='result')showHome()};
-$('restart2').onclick=()=>{wasPlaying=false;closeSettings();showHome('진행 중인 스테이지는 라운드 시작 시점 또는 보상 화면에 저장되어 있습니다.')};
+$('restart2').onclick=()=>{wasPlaying=false;saveCurrentCheckpoint();closeSettings();showHome('이전 전투 기록을 이어할 수 있습니다.')};
 $('introOverlay').onclick=tapIntro;syncViewport();loadSettingsUI();layoutJoystick();showIntro();requestAnimationFrame(loop);
 })();
 </script></body></html>
