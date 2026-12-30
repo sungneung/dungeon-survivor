@@ -2,6 +2,7 @@ name: Build Android APK
 
 on:
   push:
+    branches: [main]
     paths:
       - 'dungeon_survivor_android_project*.zip'
       - '.github/workflows/**'
@@ -12,11 +13,23 @@ permissions:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check persistent signing configuration
+        env:
+          ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
+        run: |
+          if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
+            echo "::error::Repository secret ANDROID_SIGNING_BUNDLE is required. No temporary signing key will be used."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -41,12 +54,61 @@ jobs:
           test -n "$ZIP_FILE"
           unzip -q "$ZIP_FILE" -d .
 
-      - name: Build APK
+      - name: Build unsigned release APK
         working-directory: dungeon_survivor_android
-        run: gradle assembleDebug
+        run: gradle assembleRelease
 
-      - name: Upload APK
+      - name: Sign APK with fixed key and verify certificate
+        env:
+          ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
+          EXPECTED_CERT_SHA256: 3b3556c4d6cb76b2152062dfa0da36795d4f372fe985e1fe80e81dca8b4cffc3
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          SIGN_DIR=$(mktemp -d)
+          export SIGN_DIR
+          trap 'rm -rf "$SIGN_DIR"' EXIT
+
+          python3 - <<'PY'
+          import base64, json, os, pathlib
+          try:
+              bundle = json.loads(os.environ["ANDROID_SIGNING_BUNDLE"])
+              store = base64.b64decode(bundle["keystore_b64"], validate=True)
+              password = bundle["password"]
+              if not store or not isinstance(password, str) or len(password) < 16 or "\n" in password:
+                  raise ValueError("Invalid signing bundle")
+              root = pathlib.Path(os.environ["SIGN_DIR"])
+              (root / "signing.p12").write_bytes(store)
+              (root / "password").write_text(password + "\n", encoding="utf-8")
+          except Exception:
+              raise SystemExit("Invalid ANDROID_SIGNING_BUNDLE; check the private repository secret.")
+          PY
+          unset ANDROID_SIGNING_BUNDLE
+
+          SDK_BIN="$ANDROID_HOME/build-tools/35.0.0"
+          INPUT="dungeon_survivor_android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          OUTPUT="dist/dungeon-survivor.apk"
+          test -f "$INPUT"
+          mkdir -p dist
+          "$SDK_BIN/zipalign" -P 16 -f 4 "$INPUT" "$SIGN_DIR/aligned.apk"
+          "$SDK_BIN/apksigner" sign --ks "$SIGN_DIR/signing.p12" --ks-type PKCS12 \
+            --ks-key-alias dungeon-survivor --ks-pass "file:$SIGN_DIR/password" \
+            --key-pass "file:$SIGN_DIR/password" --out "$OUTPUT" "$SIGN_DIR/aligned.apk"
+
+          "$SDK_BIN/zipalign" -c -P 16 4 "$OUTPUT"
+          "$SDK_BIN/apksigner" verify --verbose --print-certs "$OUTPUT" | tee "$SIGN_DIR/verification.txt"
+          grep -Fqx "Signer #1 certificate SHA-256 digest: $EXPECTED_CERT_SHA256" "$SIGN_DIR/verification.txt"
+          "$SDK_BIN/aapt" dump badging "$OUTPUT" > "$SIGN_DIR/badging.txt"
+          grep -q "^package: name='com.example.dungeonsurvivor'" "$SIGN_DIR/badging.txt"
+          if grep -q "^application-debuggable" "$SIGN_DIR/badging.txt"; then
+            echo "::error::A debuggable APK cannot be published."
+            exit 1
+          fi
+
+      - name: Upload verified APK
         uses: actions/upload-artifact@v4
         with:
           name: dungeon-survivor-apk
-          path: dungeon_survivor_android/app/build/outputs/apk/debug/app-debug.apk
+          path: dist/dungeon-survivor.apk
+          if-no-files-found: error
